@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 529 364">
+  <defs>
+    <pattern id="dot" width="6" height="6" patternTransform="rotate(30)" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.25" fill="#24231f"/></pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence baseFrequency=".78" type="fractalNoise" numOctaves="2" seed="6"/><feColorMatrix type="saturate" values="0"/></filter>
+    <clipPath id="paper"><path d="m76 154 87-41 65 17 72-47 113 12 9 63 62 27-26 53-68 8-13 70-57-17-47 28-27-48-89 12-58-35-53-5 30-48Z"/></clipPath>
+  </defs>
+  <path fill="#bba6e8" d="M0 0h529v364H0z"/>
+  <path fill="url(#dot)" d="M345 0c-51 56-41 111 24 134 45 16 121 15 160 117V0ZM0 289c77-34 147-22 181 75H0Z"/>
+  <path d="M560 113c-83 60-109 151-195 113S181 164 5 332" fill="none" stroke="#f2ebdd" stroke-width="3" stroke-dasharray="4 7"/>
+  <path d="m76 154 87-41 65 17 72-47 113 12 9 63 62 27-26 53-68 8-13 70-57-17-47 28-27-48-89 12-58-35-53-5 30-48Z" transform="translate(6 7)" fill="#24231f"/>
+  <path d="m76 154 87-41 65 17 72-47 113 12 9 63 62 27-26 53-68 8-13 70-57-17-47 28-27-48-89 12-58-35-53-5 30-48Z" fill="#3449d8" stroke="#24231f" stroke-width="3"/>
+  <g font-family="Arial Black,Arial,sans-serif" font-weight="900" text-anchor="middle" font-size="49" fill="#24231f" stroke="#24231f" stroke-width="2">
+    <g transform="translate(86 145) rotate(-12)"><path fill="#24231f" d="M6 7h105v69H6z"/><path fill="#f2ebdd" d="M0 0h105v69H0z"/><text x="53" y="52" stroke="none">A</text></g>
+    <g transform="translate(192 124) rotate(11)"><path fill="#24231f" d="M6 7h115v75H6z"/><path fill="#d9f15b" d="M0 0h115v75H0z"/><text x="58" y="56" stroke="none">B</text></g>
+    <g transform="translate(308 137) rotate(-8)"><path fill="#24231f" d="M6 7h103v70H6z"/><path fill="#f15ba5" d="M0 0h103v70H0z"/><text x="52" y="53" stroke="none">?</text></g>
+  </g>
+  <g fill="#f2ebdd">
+    <path d="M112 244c14-3 20-8 23-19 2 11 9 17 20 19-13 3-19 10-21 23-3-14-9-20-22-23Z"/>
+    <path d="m395 106 4 17 17 5-17 4-4 18-5-18-17-4 17-5Z"/>
+  </g>
+  <path d="M215 240c44 40 79 39 110 18m-15-3 19 0-7 16" fill="none" stroke="#d9f15b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M0 0h529v364H0z" filter="url(#grain)" clip-path="url(#paper)" opacity=".15" style="mix-blend-mode:multiply"/>
+</svg>

@@ -1,7 +1,7 @@
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "motion/react";
+import { useRef, type ReactNode } from "react";
+import { useInView } from "motion/react";
 
 export function Reveal({
   children,
@@ -12,15 +12,13 @@ export function Reveal({
   className?: string;
   delay?: number;
 }) {
+  const element = useRef<HTMLDivElement>(null);
+  const inView = useInView(element, { once: true, amount: 0.12 });
+
   return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: "easeOut" }}
-    >
+    <div ref={element} className={className} data-revealed={inView || undefined}
+      style={inView ? { animationDelay: `${delay}s` } : undefined}>
       {children}
-    </motion.div>
+    </div>
   );
 }

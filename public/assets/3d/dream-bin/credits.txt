@@ -1,0 +1,39 @@
+MARGIN / THE DREAM BIN
+Phase A: static Hero concept prototype
+
+Organic Blob — vinish.dev, CC BY 4.0
+Source: https://vinish.dev/free-3d-models/abstract-shapes#blob
+Download: https://vinish-models.pages.dev/abstract-shapes/blob.glb
+License: https://creativecommons.org/licenses/by/4.0/
+Changes: normalized, posed, recolored coral and made more matte in the scene.
+
+Moebius Strip — vinish.dev, CC BY 4.0
+Source: https://vinish.dev/free-3d-models/abstract-shapes#moebius-strip
+Download: https://vinish-models.pages.dev/abstract-shapes/moebius-strip.glb
+License: https://creativecommons.org/licenses/by/4.0/
+Changes: normalized, posed and rendered as soft silver metal.
+
+Plum Jelly Character Stretched — 3D Assets, CC0 1.0
+Source: https://3dassets.dev/assets/jelly-friends-playroom-jelly-plum-stretched-80b086cf
+Download: https://cdn.3dassets.dev/assets/27609/v1/model.glb
+License: https://creativecommons.org/publicdomain/zero/1.0/
+AI use is disclosed by the publisher. Changes: repackaged only the original
+body geometry and material, without the face or tail. The scene adjusts
+tint, transmission, roughness and absorption. Provisional for this concept.
+
+ORIGAMI — Aimi Sekiguchi, CC BY 3.0
+Source: https://poly.pizza/m/djTBk1ul2Ng
+Download: https://static.poly.pizza/b9f66dd0-42b0-4158-a90a-dc3638505c29.glb
+License: https://creativecommons.org/licenses/by/3.0/
+Changes: normalized, posed and recolored warm paper; original single-sided mesh.
+
+Lambis Shell — Kuutti Siitonen / Poly Haven, CC0 1.0
+Source: https://polyhaven.com/a/lambis_shell
+Download manifest: https://api.polyhaven.com/files/lambis_shell
+License: https://creativecommons.org/publicdomain/zero/1.0/
+Changes: normalized and posed; uses the original 1K material textures.
+
+Cabinet, plaque, capsule, mint bead, ticket tag and little star:
+scene components made for MARGIN. No external model or texture sources.
+
+This credit list applies to the live scene and its rendered stills.

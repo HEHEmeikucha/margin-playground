@@ -1,0 +1,72 @@
+.flow, .report, .coverCopy, .question, .dimensionList { display: grid; gap: var(--v3-gap); min-width: 0; }
+.flow { overflow-wrap: anywhere; scroll-margin-block-start: var(--margin-gutter); }
+.cover, .chartGrid, .pairGrid, .portrait dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--v3-gap); }
+.cover { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: center; }
+.coverCopy { justify-items: start; }
+.coverArt { border: var(--v3-frame); box-shadow: var(--v3-offset); }
+.coverArt img { width: 100%; height: auto; }
+.coverArt figcaption, .ticket { border-top: var(--v3-rule); padding: var(--margin-inline-inset); }
+.actions, .ticket, .factLine, .scoreLine { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; }
+.ticket, .scoreLine { justify-content: space-between; }
+.reading, .question { max-width: 62ch; }
+.reading { display: grid; gap: calc(var(--v3-gap) / 2); }
+.question { gap: calc(var(--v3-gap) / 2); justify-items: stretch; }
+.question fieldset { min-width: 0; }
+.question legend { margin-bottom: calc(var(--v3-gap) / 2); }
+.questionTitle { font-size: clamp(1.45rem, 4vw, 2.7rem); line-height: 1.3; text-wrap: wrap; }
+.options { display: grid; gap: 9px; }
+.options label { width: 100%; justify-content: flex-start; text-align: start; }
+.options label:has(:focus-visible) { outline: 2px solid var(--v3-cobalt); outline-offset: 3px; }
+.options input { accent-color: var(--v3-cobalt); flex: none; }
+.statusLine:empty { display: none; }
+.progress {
+  width: 100%;
+  height: 7px;
+  display: block;
+  appearance: none;
+  border: var(--v3-rule);
+  background: var(--v3-paper);
+  color: var(--v3-cobalt);
+}
+.progress::-webkit-progress-bar { background: var(--v3-paper); }
+.progress::-webkit-progress-value { background: var(--v3-cobalt); }
+.progress::-moz-progress-bar { background: var(--v3-cobalt); }
+.report section { display: grid; gap: calc(var(--v3-gap) / 2); min-width: 0; }
+.reportCover { padding-block: var(--v3-gap); border-block: var(--v3-frame); }
+.reportCover h2 { color: var(--v3-cobalt); }
+.chart { display: grid; gap: 9px; min-width: 0; }
+.chart svg { width: 100%; max-width: 410px; margin-inline: auto; }
+.chart figcaption, .pair, .dimension { border-top: var(--v3-rule); padding-block: 9px; }
+.chart svg text { font: 700 16px var(--v3-body); fill: var(--v3-ink); }
+.chart .gridLine { stroke: var(--v3-ink); opacity: .38; fill: none; }
+.chart .shape { fill: var(--chart-fill); fill-opacity: .68; stroke: var(--chart-stroke); stroke-width: 2; }
+.chart .point { fill: var(--chart-stroke); }
+.sin { --chart-fill: var(--v3-pink); --chart-stroke: var(--v3-cobalt); }
+.virtue { --chart-fill: var(--v3-lime); --chart-stroke: var(--v3-ink); }
+.scoreList { display: grid; gap: 9px; }
+.scoreLine span:last-child { font-variant-numeric: tabular-nums; }
+.scoreList .progress::-webkit-progress-value { background: var(--chart-fill); border-inline-end: 1px solid var(--chart-stroke); }
+.scoreList .progress::-moz-progress-bar { background: var(--chart-fill); border-inline-end: 1px solid var(--chart-stroke); }
+.pair { display: grid; align-content: start; gap: 6px; min-width: 0; }
+.pairPlot { display: grid; gap: 6px; }
+.pairPlot svg { display: block; width: 100%; max-width: 284px; }
+.pairPlot text { fill: var(--v3-ink); font: 11px var(--v3-mono); }
+.pairZone { fill: var(--v3-lavender); }
+.pairGuide { fill: none; stroke: var(--v3-ink); stroke-dasharray: 2 3; }
+.pairFrame { fill: none; stroke: var(--v3-ink); }
+.pairDot { fill: var(--v3-cobalt); stroke: var(--v3-paper); stroke-width: 1.5; }
+.portrait dt, .dimension dt { font-weight: 700; }
+.dimensionList { gap: 0; }
+.dimension summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; }
+.dimension summary::after { content: "+"; font: 700 1.2rem var(--v3-mono); }
+.dimension[open] summary::after { content: "−"; }
+.dimension summary strong { flex: 1 1 auto; }
+.dimension dl { display: grid; gap: 9px; padding-block: 9px; max-width: 60ch; }
+.dimension .facets > div { border-block-start: var(--v3-rule); padding-block-start: 9px; }
+.manualCopy { width: min(100%, 68ch); }
+@media (max-width: 650px) {
+  .cover, .chartGrid, .pairGrid, .portrait dl { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stamp { animation: var(--margin-stamp-motion); }
+}

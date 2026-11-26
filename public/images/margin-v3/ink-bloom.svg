@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 694 610">
+  <defs>
+    <pattern id="dots" width="7" height="7" patternTransform="rotate(28)" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.33" fill="#f2ebdd"/></pattern>
+    <pattern id="pink" width="5" height="5" patternTransform="rotate(34)" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#f15ba5"/></pattern>
+    <pattern id="black" width="5" height="5" patternTransform="rotate(-23)" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#24231f"/></pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch" seed="21"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <linearGradient id="inkmask"><stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white"/></linearGradient>
+    <mask id="grainMask"><path fill="url(#inkmask)" d="M0 0h694v610H0z"/></mask>
+    <path id="bloom" d="M353 274c-30-48-65-97-49-157 15-54 75-78 125-59 49 18 69 68 52 113-11 28-37 50-65 67 53-25 117-62 172-33 44 23 57 78 31 118-34 54-109 48-160 35 49 29 106 57 111 118 4 53-39 88-87 81-53-7-88-62-106-112-9 54-21 129-77 153-42 18-88-5-101-48-13-46 20-101 53-143-53 31-112 62-160 33-42-25-45-79-12-114 33-35 93-33 146-24-50-26-118-57-126-117-7-47 25-85 69-86 75-2 112 79 153 146-3-10-1-19 1-28Z"/>
+    <clipPath id="petal"><use href="#bloom"/></clipPath>
+    <path id="star" d="M0-48 9-15 48-19 20 3 41 34 8 21-9 49-15 17-49 13-21-6-29-36-3-21Z"/>
+  </defs>
+  <path fill="#3449d8" d="M0 0h694v610H0z"/>
+  <path fill="url(#dots)" opacity=".80" d="M0 363c85-74 163-43 233 25 64 62 112 79 173 61 13 71-82 137-171 161H0Z"/>
+  <path fill="url(#pink)" d="M694 0H402c8 106 54 173 130 195 68 19 113-7 162-43Z"/>
+  <g fill="none" stroke="#f2ebdd" opacity=".33">
+    <ellipse cx="347" cy="310" rx="296" ry="239" transform="rotate(-22 347 310)" stroke-dasharray="3 7"/>
+    <path d="M30 103h31m-15-15v30m580 345h31m-15-15v30M21 520h41m-20-20v40M621 75h41m-20-20v40"/>
+    <circle cx="42" cy="520" r="10"/><circle cx="642" cy="75" r="10"/>
+  </g>
+  <g transform="translate(-11 -16) translate(347 310) scale(.91) translate(-347 -310)">
+    <use href="#bloom" transform="translate(14 12)" fill="#24231f" stroke="#24231f" stroke-width="9"/>
+    <use href="#bloom" transform="translate(-7 -4)" fill="#f05a3e"/>
+    <use href="#bloom" fill="#f15ba5" stroke="#24231f" stroke-width="4" stroke-linejoin="round"/>
+    <g clip-path="url(#petal)">
+      <path fill="#f05a3e" d="M411 52c88 4 79 111 10 161-46 34-71 55-67 83-33-57 1-101 20-133 25-43 7-74-30-91Z"/>
+      <path fill="#f05a3e" d="M650 263c-44-37-100-18-163 20-62 37-93 32-117 22 42 71 155 61 263 32Z"/>
+      <path fill="#f05a3e" d="M583 544c-15-73-98-146-206-200 56 87 15 142 72 200 31 30 80 36 134 0ZM277 605c-24-49 11-85 50-131 39-45 35-103 23-142-7 72-111 100-141 180-14 36 22 77 68 93Z"/>
+      <path fill="#f05a3e" d="M70 392c57 11 87-28 144-55 45-22 92-22 135-12-49-64-137-92-216-42-47 30-61 58-63 109ZM113 120c48 20 56 78 125 127 40 29 78 44 119 63-20-66-52-149-106-201-43-42-102-37-138 11Z"/>
+      <g fill="none" stroke="#24231f" stroke-width="2.2" stroke-linecap="round">
+        <path d="M363 318c-42-48-45-95-25-143 17-41 11-66 3-86m22 229c-11-52 9-104 40-140 23-27 37-58 27-87m-67 227c10-47 39-80 73-107 30-24 37-46 37-54"/>
+        <path d="M366 322c65-57 105-94 172-99 33-3 58 6 76 18m-241 87c53 1 111-14 163-39 35-17 65-20 95-21m-262 64c99 38 165-13 237-16"/>
+        <path d="M373 339c80 30 163 74 177 132m-177-132c66 48 96 113 118 153 15 27 40 35 58 35m-176-188c20 58 29 141 72 183"/>
+        <path d="M347 337c-43 44-95 85-111 135-11 34-3 63 16 83m95-218c7 42-21 89-59 139-38 50-25 92-6 115m65-254c26 52-3 135-45 193"/>
+        <path d="M346 324c-44-48-110-58-184-37m184 37c-77-28-134 17-177 44-22 14-56 25-82 16m259-60c-60 2-97 40-143 75-28 22-55 31-76 28"/>
+        <path d="M344 315c-58-23-127-35-177-80-37-33-52-67-49-99m226 179C263 268 222 199 195 157c-17-24-28-30-50-35m199 193c-33-51-34-141-106-205"/>
+      </g>
+      <path fill="url(#black)" opacity=".63" d="M430 52c36 48-4 133-54 224 11-60-26-112-3-155ZM624 301c-34 62-110 68-199 52 76 30 98 32 163 21ZM564 512c-38-5-85-42-114-97 10 81 42 150 114 145ZM202 480c21-45 50-59 79-80-32 43-55 95-43 151ZM88 357c34 13 64-13 104-31-23 32-64 46-108 58Z"/>
+    </g>
+    <g transform="rotate(-10 364 326)">
+      <path d="M264 324c17-12 42-57 94-60 51-2 89 32 108 61-21 27-56 60-105 58-43-2-78-34-97-59Z" fill="#24231f" transform="translate(4 8)"/>
+      <path d="M264 324c17-12 42-57 94-60 51-2 89 32 108 61-21 27-56 60-105 58-43-2-78-34-97-59Z" fill="#d9f15b" stroke="#24231f" stroke-width="4"/>
+      <path d="M264 324c46 2 45-41 87-48 44-7 83 14 115 49" fill="none" stroke="#24231f" stroke-width="2.5"/>
+      <circle cx="366" cy="325" r="38" fill="#3449d8" stroke="#24231f" stroke-width="3"/>
+      <circle cx="365" cy="326" r="22" fill="#24231f"/>
+      <path d="M366 303v43m-22-21h43m-33-13 27 27m-27 0 27-27" stroke="#f2ebdd" stroke-width="2"/>
+      <circle cx="375" cy="316" r="4.5" fill="#f2ebdd"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#d9f15b" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M87 424c-51 25-38 101 69 96 61-3 92-24 70-43-21-16-63 31 7 63 54 25 147 8 208-8" stroke-width="4"/>
+    <path d="m428 525 19 4-14 13" stroke-width="4"/>
+    <path d="m512 460 6 17 18 5-17 6-5 18-6-17-18-5 17-6Z" stroke-width="2.5"/>
+  </g>
+  <g transform="translate(575 118) rotate(-13)">
+    <use href="#star" transform="translate(4 6) scale(1.32)" fill="#24231f"/>
+    <use href="#star" transform="scale(1.32)" fill="#d9f15b" stroke="#24231f" stroke-width="1.8"/>
+    <g font-family="Arial,sans-serif" font-weight="900" fill="#24231f" text-anchor="middle" font-size="15" letter-spacing="-.55">
+      <text y="-3">GOOD</text><text y="13">WEIRD</text>
+    </g>
+  </g>
+  <g fill="#f2ebdd">
+    <path d="m83 129 5 17 18 4-17 5-5 18-5-18-17-5 17-5Zm516 248 3 13 14 4-14 4-3 13-4-13-13-4 13-4Z"/>
+    <circle cx="56" cy="278" r="4"/><circle cx="577" cy="489" r="4"/><circle cx="653" cy="178" r="3"/>
+  </g>
+  <path d="M18 21h658v568H18z" fill="none" stroke="#f2ebdd" stroke-opacity=".35" stroke-dasharray="2 4"/>
+  <path d="M0 0h694v610H0z" filter="url(#grain)" mask="url(#grainMask)" opacity=".17" style="mix-blend-mode:multiply"/>
+</svg>

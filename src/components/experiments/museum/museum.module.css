@@ -1,0 +1,56 @@
+.museum { display: grid; gap: clamp(15px, 2.4vw, 32px); }
+.stage {
+  --margin-selection-background: var(--v3-paper);
+  --margin-selection-color: var(--v3-ink);
+  border: var(--v3-frame); background: var(--v3-ink); color: var(--v3-paper);
+}
+.roomStrip { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px clamp(10px, 2.5vw, 32px); border-bottom: 1px solid var(--v3-paper); }
+.roomStrip svg { width: 17px; height: 17px; color: var(--v3-lime); flex: none; }
+.plan { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); padding: clamp(10px, 2.6vw, 33px); gap: clamp(8px, 1.8vw, 20px); }
+.plate {
+  --margin-selection-background: initial;
+  --margin-selection-color: initial;
+  display: grid; grid-template-rows: auto 1fr auto; width: 100%; min-height: 44px; min-width: 44px; position: relative;
+  text-align: left; padding: clamp(8px, 1.4vw, 17px); border: 2px solid var(--v3-ink);
+  background: var(--exhibit-tone, var(--v3-paper)); color: var(--v3-ink); cursor: pointer;
+  transition: box-shadow var(--v3-speed), translate var(--v3-speed) var(--margin-ease);
+}
+.plate[data-exhibit="clock"] { --exhibit-tone: var(--v3-lavender); }
+.plate[data-exhibit="letter"] { --exhibit-tone: var(--v3-pink); }
+.plate[data-exhibit="bottle"] { --exhibit-tone: var(--v3-lime); }
+.plate[data-exhibit="stone"] { --exhibit-tone: var(--v3-tomato); }
+.plate[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--v3-paper), 5px 5px var(--v3-paper); }
+.plate:active:not([aria-pressed="true"]) { box-shadow: 0 0 0 2px var(--v3-paper); }
+.plateIndex { position: relative; justify-self: start; border: var(--v3-rule); padding-inline: 4px; }
+.object { width: 100%; height: auto; }
+.plateName {
+  display: flex; align-items: center; justify-content: space-between; gap: 4px; padding-top: 6px;
+  border-top: var(--v3-rule); font: 800 clamp(1.1rem, 2.6vw, 2.05rem)/1 var(--v3-display);
+}
+.plateName svg { flex: none; }
+.catalog { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .62fr); gap: 15px var(--v3-gap); align-items: start; }
+.label { display: grid; justify-items: start; gap: 9px; padding: clamp(13px, 2.4vw, 28px); border: var(--v3-frame); }
+.label[data-selected="true"] { background: var(--v3-lavender); }
+.label h2 { font: 800 clamp(1.5rem, 4vw, 3.3rem)/1.04 var(--v3-display); letter-spacing: -.03em; text-wrap: balance; }
+.label button { margin-top: 5px; }
+.directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.directory button { justify-content: space-between; gap: 5px; padding-inline: clamp(6px, 1vw, 12px); }
+.directory button[aria-pressed="true"] { background: var(--v3-lime); }
+
+@media (hover: hover) {
+  .plate:hover:not([aria-pressed="true"], :active) { box-shadow: 3px 4px var(--v3-paper); }
+}
+@media (max-width: 650px) {
+  .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalog { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 350px) {
+  .roomStrip svg { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caption { animation: var(--margin-stamp-motion); }
+  .plate:active:not([aria-pressed="true"]) { translate: 1px 1px; }
+  @media (hover: hover) {
+    .plate:hover:not([aria-pressed="true"], :active) { translate: 0 -2px; }
+  }
+}

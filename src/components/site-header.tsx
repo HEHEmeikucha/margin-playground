@@ -1,29 +1,63 @@
-import Link from "next/link";
+"use client";
 
-const navigation = [
-  { href: "/play", label: "PLAYGROUND" },
-  { href: "/lab", label: "LAB" },
-  { href: "/ideas", label: "IDEA DESK" },
-  { href: "/about", label: "ABOUT" }
-];
+import Link from "./print-link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+import { issue } from "@/lib/site-navigation";
+import { localizedPath } from "@/lib/locale";
+import { EditionSwitch, useEdition } from "./edition";
+import { Burst } from "./home/home-marks";
+import { SiteLinks } from "./site-links";
+import styles from "./masthead.module.css";
 
-export function SiteHeader() {
+export function SiteHeader({ compact = false }: { compact?: boolean }) {
+  const pathname = usePathname();
+  const locale = useEdition();
+  const en = locale === "en";
+  const menu = useRef<HTMLDetailsElement>(null);
+  const toggle = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    function dismissOutside(event: PointerEvent) {
+      const details = menu.current;
+      if (details?.open && event.target instanceof Node && !details.contains(event.target)) {
+        if (details.contains(document.activeElement)) toggle.current?.focus({ preventScroll: true });
+        details.open = false;
+      }
+    }
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, []);
+
   return (
-    <header className="site-header">
-      <div className="container header-inner">
-        <Link className="brand" href="/" aria-label="MARGIN home">
-          MARGIN<span>.</span>
+    <header id="top" tabIndex={-1} className={`${styles.masthead}${compact ? ` ${styles.compact}` : ""}`}>
+      <div className={styles.mastInner}>
+        <Link className={styles.brand} href="/" aria-label={en ? "MARGIN home" : "MARGIN 中文刊首页"} aria-current={pathname === localizedPath(locale, "/") ? "page" : undefined}>
+          <span className={styles.brandBlock}><Burst /></span>
+          <span>MARGIN<span className={styles.brandDot}>.</span></span>
         </Link>
-        <nav className="main-nav" aria-label="Main navigation">
-          {navigation.map((item) => (
-            <Link href={item.href} key={item.href}>
-              {item.label}
-            </Link>
-          ))}
-        </nav>
-        <Link className="header-side-link" href="/ideas">
-          HAVE AN IDEA? <span>↗</span>
-        </Link>
+        <SiteLinks className={`${styles.navigation} ${styles.desktopNav}`} />
+        <div className={styles.editionGroup}>
+          {en && <span className={styles.edition}>Independent web zine<br /><span>{issue.volume} / {issue.year}</span></span>}
+          <EditionSwitch className={styles.language} />
+        </div>
+        <details key={pathname} className={styles.menu} ref={menu}
+          onBlur={(event) => {
+            if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && event.currentTarget.open) {
+              event.preventDefault();
+              event.currentTarget.open = false;
+              toggle.current?.focus({ preventScroll: true });
+            }
+          }}>
+          <summary ref={toggle}>{en ? "Menu" : "菜单"} <span aria-hidden="true" /></summary>
+          <SiteLinks className={styles.navigation} onNavigate={() => {
+            toggle.current?.focus({ preventScroll: true });
+            if (menu.current) menu.current.open = false;
+          }} />
+        </details>
       </div>
     </header>
   );

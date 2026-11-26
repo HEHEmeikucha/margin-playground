@@ -1,28 +1,35 @@
 "use client";
 
+import { useId } from "react";
 import { useRouter } from "next/navigation";
 import { Shuffle } from "lucide-react";
+import { animatePrintHeading } from "./site-motion";
 
-const destinations = [
-  "word-playground",
-  "reaction-lab",
-  "cursor-universe",
-  "story-machine",
-  "color-playground",
-  "what-if"
-];
-
-export function SurpriseButton() {
+export function SurpriseButton({ publishedHrefs }: { publishedHrefs: string[] }) {
   const router = useRouter();
+  const helpId = useId();
+  const isEmpty = publishedHrefs.length === 0;
 
   function openRandomExperiment() {
-    const slug = destinations[Math.floor(Math.random() * destinations.length)];
-    router.push(`/play/${slug}`);
+    const href = publishedHrefs[Math.floor(Math.random() * publishedHrefs.length)];
+    if (href) {
+      animatePrintHeading("out");
+      router.push(href);
+    }
   }
 
   return (
-    <button className="button button-quiet" onClick={openRandomExperiment} type="button">
-      <Shuffle size={15} /> Surprise me
-    </button>
+    <div className="surprise-control">
+      <button
+        className="button button-quiet"
+        onClick={openRandomExperiment}
+        type="button"
+        disabled={isEmpty}
+        aria-describedby={isEmpty ? helpId : undefined}
+      >
+        <Shuffle size={15} /> Surprise me
+      </button>
+      {isEmpty && <small id={helpId}>No published works yet.</small>}
+    </div>
   );
 }

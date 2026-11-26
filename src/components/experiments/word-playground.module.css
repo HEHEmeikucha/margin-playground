@@ -1,0 +1,46 @@
+.game {
+  display: grid; gap: clamp(12px, 2vw, 23px); width: min(100%, 960px);
+  padding: clamp(13px, 3.5vw, 40px);
+  background: var(--v3-lavender); border: var(--v3-frame); box-shadow: var(--v3-offset);
+}
+.jobTicket { border-bottom: var(--v3-rule); padding-bottom: 6px; }
+.jobTicket svg { width: 18px; height: 18px; color: var(--v3-ink); }
+.jobTicket, .header, .writingHeader { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.title { font: 800 clamp(1.6rem, 5.9vw, 4.4rem)/1 var(--v3-display); letter-spacing: -.035em; text-wrap: balance; }
+.title em { display: block; font: italic 400 .72em/1.16 var(--v3-accent); letter-spacing: -.035em; }
+.clock {
+  --margin-selection-background: var(--v3-paper);
+  --margin-selection-color: var(--v3-ink);
+  display: flex; flex: none; align-items: center; gap: 6px; padding: 6px 9px; border: var(--v3-rule);
+  background: var(--v3-ink); color: var(--v3-lime); font-size: clamp(.875rem, 2.3vw, 1.25rem);
+  font-variant-numeric: tabular-nums;
+}
+.progress { height: 7px; border: var(--v3-rule); background: var(--v3-paper); }
+.progress span { display: block; height: 100%; background: var(--v3-cobalt); }
+.prompts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(7px, 2vw, 18px); }
+.prompts li {
+  display: grid; min-height: 56px; place-items: center; overflow-wrap: anywhere; padding: 9px 4px;
+  border: var(--v3-frame); background: var(--v3-paper); box-shadow: 2px 2px var(--v3-ink);
+  font: 800 clamp(1rem, 2.9vw, 2.1rem)/1.05 var(--v3-display); text-align: center;
+}
+.prompts li:nth-child(2) { background: var(--v3-lime); transform: rotate(-1deg); }
+.prompts li:nth-child(3) { background: var(--v3-pink); transform: rotate(1deg); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.confirm { padding: 12px; border: var(--v3-frame); background: var(--v3-pink); }
+.confirm strong { flex-basis: 100%; }
+.writing { display: grid; gap: 7px; min-width: 0; }
+.writingHeader { align-items: baseline; flex-wrap: wrap; }
+.writingHeader label { font-weight: 700; }
+.writing textarea { min-height: 146px; resize: vertical; }
+.result { display: grid; justify-items: start; gap: 6px; padding: 12px; border: var(--v3-rule); border-left-width: 6px; background: var(--v3-lime); }
+.result h3 { font: 800 clamp(1.4rem, 3.4vw, 2.5rem)/1 var(--v3-display); }
+.result p { font-size: .9rem; }
+@media (max-width: 400px) {
+  .clock { padding-inline: 6px; gap: 4px; }
+  .clock svg { width: 14px; height: 14px; }
+  .prompts li { font-size: clamp(.8rem, 3.6vw, 1rem); }
+  .confirm { align-items: stretch; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .confirm, .result { animation: var(--margin-stamp-motion); }
+}
