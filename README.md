@@ -1,118 +1,106 @@
-# MARGIN — Phase 1 starter
+# MARGIN
 
-An editorial-style personal playground for small games, visual experiments, AI toys, and public ideas.
+**让想法，跑出边界。**\
+*The Colorful Side of Ideas — an independent digital creative playground.*
 
-## Requirements
+MARGIN 是一本可以进去玩的数字创意刊物。首页是封面，实验室收录正在成形的作品，灵感便签留给还没有答案的念头。你可以翻一翻，也可以走进展厅、写一个小故事，或做一次自我探索。
 
-- Node.js 20.9 or newer
-- npm
+![MARGIN 中文首页：钴蓝色封面上，左侧是「让想法，跑出边界」，右侧是一朵带眼睛的珊瑚色花](./docs/images/home-zh-desktop.webp)
 
-## Run locally
+<sub>01 / 中文刊 · 1440 px 桌面封面</sub>
+
+## 视觉设计
+
+像翻开一本独立杂志：暖纸、墨黑与钴蓝打底，荧光绿、番茄红、粉色和薰衣草紫出现在票签、海报与便签上。编号、细线和页边小字把大标题与错位拼贴串在一起。封面的原创插画 **Ink Bloom** 是一朵睁着眼睛的花，两刊共用这组图形，但各有自己的排版。
+
+- **中文刊 `/`**：用思源黑体的粗字重做封面，用思源宋体拉开刊首语和长文的阅读节奏。
+- **英文刊 `/en`**：保留 Bricolage Grotesque 的海报标题、Fraunces 斜体和 IBM Plex Mono 编号。两刊用各自语言写标题、简介和按钮，不强求逐行对应。
+- **交互**：统一导航、键盘焦点与选中文字的对比度；移动端重新排布标题和插画，页面转场尊重系统的「减少动态效果」设置。
+
+<p align="center">
+  <img src="./docs/images/home-zh-mobile.webp" width="210" alt="390 px 中文手机封面：标题、花朵插画和入口按钮纵向排列">
+  <img src="./docs/images/seven-sins-share-card.webp" width="320" alt="七宗罪与七美德的英文示例分享卡：粉色与荧光绿两栏并排展示十四个维度分数">
+</p>
+<p align="center"><sub>02 / 中文手机封面 · 03 / 七宗罪 × 七美德分享卡（示例）</sub></p>
+
+<details>
+<summary>展开英文刊桌面封面 / View the English cover</summary>
+
+![MARGIN 英文首页：IDEAS DON’T STAY INSIDE THE LINES 与 Ink Bloom 插画并排](./docs/images/home-en-desktop.webp)
+
+</details>
+
+## 翻阅刊物
+
+| 栏目 | 中文路径 | 这一页是什么 |
+| --- | --- | --- |
+| 封面 / Home | `/` | 本期刊首语、精选作品与页边便签 |
+| 实验室 / Lab | `/lab` | 用海报和展签展示可试玩的原型 |
+| 游乐场 / Playground | `/play` | 已发布、可完整体验的互动作品 |
+| 灵感便签 / Idea Desk | `/ideas` | 收录短文、草稿和未成形想法的公告板 |
+| 关于 / About | `/about` | MARGIN 的创作宣言 |
+
+英文路径加 `/en` 前缀，例如 `/en/lab`。从导航切换语言会留在对应页面，也会保留查询参数和页内锚点。直接打开中文或英文链接时，以链接指定的语言为准；只有从 `/edition` 进入时，才会按上一次手动选择打开对应封面，未选择过则打开中文封面。
+
+## 互动作品
+
+### 01 / 差一点博物馆 · The Museum of Almost
+
+一间收藏「差一点发生」的博物馆。走进平面展厅，打开四件展品，读那些没有发生、却留了下来的故事。**实验室原型** · `/lab/museum-of-almost`
+
+### 02 / 词语游乐场 · Word Playground
+
+三个随机词，60 秒，一个小故事。界面支持中英文，**两刊当前都使用英文词汇和英文匹配规则**。**实验室原型** · `/lab/word-playground`
+
+### 03 / 七宗罪 × 七美德 · Seven Deadly Sins × Seven Virtues
+
+56 道题，约 10–12 分钟。报告呈现 **14 个独立维度、28 个行为子维度和 7 组二维配对**。罪性与美德不互相抵消，同一组的两侧可以同时高分或低分。中英文共用评分，在同一浏览器中切换语言可以继续作答或查看同一份结果。
+
+结果可复制为摘要，也可导出 **1080 × 1350 PNG** 分享卡；二者均不包含逐题答案。这是一件用于娱乐和自我反思的互动作品，**不是心理诊断或经过验证的量表**。**已发布** · `/play/seven-sins-seven-virtues`
+
+<details>
+<summary>查看评分与本地存档说明</summary>
+
+- 两刊使用同一份[题目 ID 和子维度定义](./src/experiments/seven-sins/question-bank.ts)。每个子维度的两题按题目方向计分，归一化为 0–100 并取整；同一维度的两个子维度等权平均，再取整。
+- 配对图保留两个原始分数，不以分差分类。单轴以低于 40 为低、65 及以上为高；任一轴落在中间区间时，报告呈现中间状态。
+- 作答进度、出题顺序和最近结果保存在当前浏览器。V1 答卷不迁移、不重新计分；如果有已完成的 V1 结果，仍可单独查看旧摘要。
+- [评分与本地存档测试](./tests/seven-sins.test.mjs)覆盖子维度计分、独立性、配对坐标、宏观类型划分和版本隔离。
+
+</details>
+
+## 本地运行
+
+**技术栈**：Next.js App Router · React · TypeScript\
+**环境**：Node.js 20.9+ 与 npm。本地启动无需 API Key 或数据库。
+
+在项目目录运行：
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Open http://localhost:3000.
+打开 [中文刊 `localhost:3000`](http://localhost:3000) 或 [英文刊 `localhost:3000/en`](http://localhost:3000/en)。
 
-Use `npm ci` to reproduce the versions in the committed lockfile. Update the
-manifest and lockfile together when changing dependencies.
+| 命令 | 用途 |
+| --- | --- |
+| `npm run typecheck` | 检查 TypeScript |
+| `npm run test:seven-sins` | 运行评分与存档测试 |
+| `npm run build` | 生成生产构建 |
+| `npm run start` | 预览已生成的生产构建 |
 
-## Useful commands
+`npm ci` 按提交的锁文件安装依赖；更新依赖时一起提交清单和锁文件。部署前参照 [`.env.example`](./.env.example) 设置 `MARGIN_SITE_URL` 为正式站点的源地址，再执行生产构建，以生成正确的 canonical 与 `hreflang` 链接。
 
-```bash
-npm run typecheck
-npm run test:seven-sins
-npm run build
-npm run start
-```
+<details>
+<summary>如何新增一件互动作品</summary>
 
-## Routes
+1. 还没开工的点子先记在 [`src/data/ideas.ts`](./src/data/ideas.ts)。
+2. 在 [`src/data/experiments.ts`](./src/data/experiments.ts) 添加作品，使用唯一的 `slug` 和 `status: "in-progress"`。
+3. 将交互组件放在 [`src/components/experiments/`](./src/components/experiments/)，按 `slug` 登记到 [`src/experiments/registry.ts`](./src/experiments/registry.ts)。未登记组件时，实验室仍可显示作品介绍。
+4. 从实验室检查两刊预览；准备好后将状态改为 `published`。已发布作品需要登记交互组件才能进入游乐场。中文版首页的精选作品仍由编辑挑选。
 
-- `/` — Chinese cover; `/en` — English cover
-- `/play` — published, playable experiments
-- `/play/[slug]` — published experiment experience
-- `/lab` — work in progress
-- `/lab/[slug]` — in-progress experiment preview
-- `/ideas` — public idea desk
-- `/about` — about MARGIN
+</details>
 
-Each route and experiment has an English counterpart under `/en` with the same
-slug. The masthead switch keeps the current page (including its anchor and
-query). Direct URLs always determine the edition; no preference redirects them.
-The optional `/edition` entry opens the last manually selected cover, or the
-Chinese cover if no choice has been saved.
-Set `MARGIN_SITE_URL` to the public origin before a production build to emit the
-correct canonical and `hreflang` links. The Word Playground interface is
-bilingual, but the prompt bank and word-matching rules still use English.
+## 图形与字体
 
-## Add an experiment
-
-1. Record unbuilt concepts in `src/data/ideas.ts`.
-2. When work starts, add metadata with a unique, URL-safe `slug` and `status: "in-progress"` to `src/data/experiments.ts`. Array order is the display order within each status.
-3. Add the experience component under `src/components/experiments/` and register it by slug in `src/experiments/registry.ts`. A Lab preview can show the experiment description before a component is registered.
-4. Verify the Lab preview before changing the status to `published`. A published record without a registered component stays out of Home, Playground, and Surprise me.
-
-The directories and both detail routes pick up these changes without route edits.
-The homepages keep a hand-picked issue selection. The English cover also adds
-featured published works and its primary CTA follows the published collection.
-
-**MARGIN-TEST-002 — 七宗罪 × 七美德** is available at
-`/play/seven-sins-seven-virtues` and as **Seven Deadly Sins × Seven Virtues** at
-`/en/play/seven-sins-seven-virtues`. V2 uses the same 56 question IDs across
-[28 two-item behavior facets](src/experiments/seven-sins/question-bank.ts).
-The English [questions](src/experiments/seven-sins/questions.en.ts) are
-editorial adaptations keyed to those facets and item slots, not a separate test.
-Each facet is normalized to 0–100 and rounded before the two equally weighted
-facets are averaged and rounded into an independent dimension score. The seven
-pair plots show both scores without subtracting either: 65 and above is high,
-below 40 is low, and a middle score on either axis gives a mixed reading.
-The five macro categories are unchanged. Facets are prompts for reflection,
-not validated psychological factors.
-
-Drafts, shuffled order and the last completed report are shared by both editions
-in the current browser. After switching editions, use Resume or View last
-result; the language does not change scores. V1 responses are not rescored or
-resumed in V2; a completed V1 score
-summary remains available separately on the cover. The 1080 × 1350 share PNG
-and copyable summary show totals, not individual responses. The
-[score and storage tests](tests/seven-sins.test.mjs) cover facet assignment and
-rounding, independence, pair coordinates, all 64 macro count combinations and
-the separation of local records by version.
-
-## Design direction
-
-The homepage is **MARGIN — The Colorful Side of Ideas**: a flat, print-inspired
-web zine with a cobalt cover, independent experiment posters, and a paper-note
-Idea Desk. The [V3 homepage styles](src/components/home/home.module.css) apply
-to `/en`; the [Chinese cover](<src/app/(zh)/page.tsx>) reflows the same issue
-around Chinese type and uses self-hosted Source Han subsets with OFL notices.
-The [interior routes](<src/app/(zh)/(studio)>)
-share the V3 palette, typography and controls through the
-[Studio stylesheet](src/components/studio/studio.module.css). Lab is a poster
-index, Idea Desk is an editorial noticeboard, and About is a studio manifesto.
-
-- The [V3 SVG plates](public/images/margin-v3/) are original local artwork.
-  Ink Bloom loads with the first view; the experiment plates load as needed.
-  The current routes do not load the legacy Dream Bin or require WebGL.
-- The homepage uses locally hosted Bricolage Grotesque and Space Grotesk
-  alongside the existing IBM Plex Mono and Instrument Serif. The Studio
-  routes use Fraunces Italic for editorial accents. The local font files and
-  their SIL Open Font Licenses live under [fonts](src/app/fonts/).
-- Museum of Almost uses four original 2D exhibit prints and an accessible
-  directory. Opening a print shows its existing caption; Escape or Gallery
-  returns focus to the print or directory control. Word Playground keeps its
-  writing, redraw, timer and replay rules.
-- The cover and interior share the masthead, current-section indicators, and
-  a native mobile disclosure. Experiment return links land on the matching
-  archive entry, even when the detail is opened directly.
-- Text selection uses dark ink on light and bright surfaces, with the inverse
-  on dark surfaces. Light panels nested in dark sections restore the default
-  selection colors. Forced-colors mode uses the browser's selection palette.
-- In compatible browsers, the editorial heading nudges on internal link
-  activation and settles after the route changes. Navigation does not wait
-  for the exit cue, and links and experiment controls remain interactive.
-  First loads, same-page anchors and reduced-motion visits skip the effect.
-- The homepage prioritizes the Lab until a playable release is available.
-  The random entry is shown only when there are at least two published works.
+[原创 SVG 图形](./public/images/margin-v3/)和[本地字体与 OFL 许可](./src/app/fonts/)随项目保存。当前站点界面不依赖 WebGL；早期 Dream Bin 实验的第三方模型来源和许可另见[素材署名](./public/assets/3d/dream-bin/credits.txt)。
