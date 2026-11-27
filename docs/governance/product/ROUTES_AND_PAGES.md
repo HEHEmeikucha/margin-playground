@@ -22,3 +22,4 @@
 - [逻辑推理格](../features/LOGIC_GRID.md)的案件卡、练习、工作台和结果都在同一个 Lab 详情 URL 内；刷新或切刊会重置本局，Play 入口仍为无效路径。
 - [影子剧场](../features/SHADOW_THEATRE.md)的单关、双幕与验幕结果都在同一 Lab 详情 URL 内；刷新或切刊会重置摆位，两刊 Play 详情均为无效路径。
 - [规则之外](../../rule-breaker/CASE_001.md)的关卡、规则观察器和重开均在同一 Lab 详情 URL 内；刷新或切刊会重置本局，两刊 Play 详情均返回 404。
+- 双刊 `/preview/rule-breaker` 及其 `/study` 子页是[开发预览](../../rule-breaker/CASE_001.md#开发预览)，不进入公开导航；生产模式下四条路径均返回 404。

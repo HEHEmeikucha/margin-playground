@@ -49,4 +49,5 @@
 - 棋盘和局内关卡标题共用居中版心。作品标题和返回链接沿用 Lab 共用详情布局。操作区在棋盘下方，规则观察器排在操作区之后，按可用宽度从多列收为一列。小屏减小棋盘页边距；方向按钮保留至少 `44 × 44` 像素的触点。
 - 棋盘可用 Tab 聚焦，可用键盘或屏幕按钮操作；棋盘有坐标与占用说明，实时变化另走状态区。共享 Studio 样式保留可见焦点，并处理 `prefers-reduced-motion`。这不等同于完成读屏或手机实机验收。
 - 局内排版和操作改 [rule-breaker.module.css](../../src/components/experiments/rule-breaker/rule-breaker.module.css)，棋盘路径和取色改 [paper-board.tsx](../../src/components/experiments/rule-breaker/paper-board.tsx) 与 [paper-board.module.css](../../src/components/experiments/rule-breaker/paper-board.module.css)。不要为了修改实验而覆盖共享刊头和按钮原语。
+- 开发环境的[独立试玩壳](../../src/components/experiments/rule-breaker/preview-page.tsx)和[棋盘视觉对照](../../src/components/experiments/rule-breaker/visual-study.tsx)共用关卡及引擎，不属于 Lab 详情。路由见 [CASE 001](./CASE_001.md#开发预览)。
 - 界面验证至少覆盖两刊、`360px`、`390px`、`768px` 和 `1440px`，对照初态、破句、同格的棋盘；检查词卡溢出、键盘焦点、通关、撤销和重开。真人盲测与手机实机是独立验收。
