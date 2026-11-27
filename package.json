@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:seven-sins": "node --test tests/seven-sins.test.mjs"
+    "test:seven-sins": "node --test tests/seven-sins.test.mjs",
+    "test:rule-breaker": "node --test tests/rule-breaker.test.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.4.2",
