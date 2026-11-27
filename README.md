@@ -5,76 +5,66 @@
 
 MARGIN 是一本可以进去玩的数字创意刊物。首页是封面，实验室收录正在成形的作品，灵感便签留给还没有答案的念头。你可以翻一翻，也可以走进展厅、写一个小故事，或做一次自我探索。
 
-![MARGIN 中文首页：钴蓝色封面上，左侧是「让想法，跑出边界」，右侧是一朵带眼睛的珊瑚色花](./docs/images/home-zh-desktop.webp)
+![MARGIN English cover: “Ideas don’t stay inside the lines” beside the original Ink Bloom illustration](./docs/images/english-ui/cover.webp)
 
-<sub>01 / 中文刊 · 1440 px 桌面封面</sub>
+<sub>ENGLISH EDITION / COVER 01 · INK BLOOM</sub>
 
-## 视觉设计
+## 互动作品 / Projects
 
-像翻开一本独立杂志：暖纸、墨黑与钴蓝打底，荧光绿、番茄红、粉色和薰衣草紫出现在票签、海报与便签上。编号、细线和页边小字把大标题与错位拼贴串在一起。封面的原创插画 **Ink Bloom** 是一朵睁着眼睛的花，两刊共用这组图形，但各有自己的排版。
+目前有 **9 件可体验作品**：2 件已发布在 **Playground**，7 件是 **Lab** 原型。下表列出英文入口；去掉 `/en` 前缀即可打开中文版。路径对应本地运行的 MARGIN 站点。
 
-- **中文刊 `/`**：用思源黑体的粗字重做封面，用思源宋体拉开刊首语和长文的阅读节奏。
-- **英文刊 `/en`**：保留 Bricolage Grotesque 的海报标题、Fraunces 斜体和 IBM Plex Mono 编号。两刊用各自语言写标题、简介和按钮，不强求逐行对应。
-- **交互**：统一导航、键盘焦点与选中文字的对比度；移动端重新排布标题和插画，页面转场尊重系统的「减少动态效果」设置。
+| 作品 / Project | 栏目 | 玩法 | English route |
+| --- | --- | --- | --- |
+| **01 · The Museum of Almost** / 差一点博物馆 | Lab | 打开四件展品，读那些差一点发生的故事。 | `/en/lab/museum-of-almost` |
+| **02 · Word Playground** / 词语游乐场 | Lab | 用三个随机词写一个 60 秒小故事；两刊都使用英文词汇。 | `/en/lab/word-playground` |
+| **03 · Seven Deadly Sins × Seven Virtues** / 七宗罪 × 七美德 | Playground | 回答 56 道题，查看 14 维报告，导出分享卡。 | `/en/play/seven-sins-seven-virtues` |
+| **04 · Memory Match** / 记忆翻牌 | Lab | 从三档难度中挑一档，翻牌配对，记录步数与用时。 | `/en/lab/memory-match` |
+| **05 · The Archive** / 不存在的档案馆 | Lab | 调查《最后一卷录音带》：查档案、访谈证人、关联证据并提交结案。 | `/en/lab/the-archive` |
+| **06 · 2048: Number Sediment** / 数字沉积 | Playground | 在 4 × 4 棋盘滑动并合并数字，挑战 2048。 | `/en/play/2048` |
+| **07 · Logic Grid** / 逻辑推理格 | Lab | 阅读线索，在三张关系表中排除组合，推断人物、地点和物品。 | `/en/lab/logic-grid` |
+| **08 · Shadow Theatre** / 影子剧场 | Lab | 移动和旋转两件物体，让一盏灯在两面幕上投出不同轮廓。 | `/en/lab/shadow-theatre` |
+| **09 · Rule Breaker** / 规则之外 | Lab | 推动纸棋盘上的词块，改写墙是否挡路的规则。 | `/en/lab/rule-breaker` |
 
-<p align="center">
-  <img src="./docs/images/home-zh-mobile.webp" width="210" alt="390 px 中文手机封面：标题、花朵插画和入口按钮纵向排列">
-  <img src="./docs/images/seven-sins-share-card.webp" width="320" alt="七宗罪与七美德的英文示例分享卡：粉色与荧光绿两栏并排展示十四个维度分数">
-</p>
-<p align="center"><sub>02 / 中文手机封面 · 03 / 七宗罪 × 七美德分享卡（示例）</sub></p>
+更多细节见[作品规格索引](./docs/governance/features/FEATURE_INDEX.md)。七宗罪 × 七美德用于娱乐与自我反思，不是心理诊断；另见[评分与存档说明](./docs/governance/features/SEVEN_SINS_SEVEN_VIRTUES.md)和[英文分享卡示例](./docs/images/seven-sins-share-card.webp)。
 
-<details>
-<summary>展开英文刊桌面封面 / View the English cover</summary>
+## English UI Gallery
 
-![MARGIN 英文首页：IDEAS DON’T STAY INSIDE THE LINES 与 Ink Bloom 插画并排](./docs/images/home-en-desktop.webp)
+截图均来自当前英文刊。点击任一截图可查看原尺寸。
 
-</details>
+| **Lab — experiment posters** | **Shadow Theatre — two-screen stage** |
+| --- | --- |
+| [![English Lab with illustrated experiment cards](./docs/images/english-ui/lab.webp)](./docs/images/english-ui/lab.webp) | [![Shadow Theatre’s front screen, side screen and shared stage](./docs/images/english-ui/shadow-theatre.webp)](./docs/images/english-ui/shadow-theatre.webp) |
+| **2048 — Number Sediment** | **Rule Breaker — The Wall That Wasn’t** |
+| [![2048 tile board, score and how-to panel](./docs/images/english-ui/2048.webp)](./docs/images/english-ui/2048.webp) | [![Rule Breaker’s paper board, word tiles and rule inspector](./docs/images/english-ui/rule-breaker.webp)](./docs/images/english-ui/rule-breaker.webp) |
+| **Logic Grid — deduction workbench** | **The Archive — investigation desk** |
+| [![Logic Grid’s English clues and deduction matrix](./docs/images/english-ui/logic-grid.webp)](./docs/images/english-ui/logic-grid.webp) | [![The Archive’s location tabs and document inventory](./docs/images/english-ui/the-archive.webp)](./docs/images/english-ui/the-archive.webp) |
+| **The Museum of Almost — exhibit labels** | **Word Playground — timed writing** |
+| [![Four museum exhibits and the English label for the selected clock](./docs/images/english-ui/museum-of-almost.webp)](./docs/images/english-ui/museum-of-almost.webp) | [![Three English word prompts, a countdown and the story editor](./docs/images/english-ui/word-playground.webp)](./docs/images/english-ui/word-playground.webp) |
+| **Memory Match — card board** | **Seven Deadly Sins × Seven Virtues — test cover** |
+| [![Memory Match’s difficulty selector and card board](./docs/images/english-ui/memory-match.webp)](./docs/images/english-ui/memory-match.webp) | [![English test cover titled A spectrum of fourteen traits](./docs/images/english-ui/seven-sins-seven-virtues.webp)](./docs/images/english-ui/seven-sins-seven-virtues.webp) |
 
-## 翻阅刊物
+## 翻阅刊物 / Explore
 
-| 栏目 | 中文路径 | 这一页是什么 |
+英文刊 `/en` 与中文刊 `/` 共用原创封面插画 **Ink Bloom**、暖纸底色和票签式导航，但有各自的排版和文案。移动端重新排布标题和插画，页面转场尊重系统的「减少动态效果」设置。
+
+| 栏目 | 中文 | English |
 | --- | --- | --- |
-| 封面 / Home | `/` | 本期刊首语、精选作品与页边便签 |
-| 实验室 / Lab | `/lab` | 用海报和展签展示可试玩的原型 |
-| 游乐场 / Playground | `/play` | 已发布、可完整体验的互动作品 |
-| 灵感便签 / Idea Desk | `/ideas` | 收录短文、草稿和未成形想法的公告板 |
-| 关于 / About | `/about` | MARGIN 的创作宣言 |
+| 封面 / Home | `/` | `/en` |
+| 实验室 / Lab | `/lab` | `/en/lab` |
+| 游乐场 / Playground | `/play` | `/en/play` |
+| 灵感便签 / Idea Desk | `/ideas` | `/en/ideas` |
+| 关于 / About | `/about` | `/en/about` |
 
-英文路径加 `/en` 前缀，例如 `/en/lab`。从导航切换语言会留在对应页面，也会保留查询参数和页内锚点。直接打开中文或英文链接时，以链接指定的语言为准；只有从 `/edition` 进入时，才会按上一次手动选择打开对应封面，未选择过则打开中文封面。
-
-## 互动作品
-
-### 01 / 差一点博物馆 · The Museum of Almost
-
-一间收藏「差一点发生」的博物馆。走进平面展厅，打开四件展品，读那些没有发生、却留了下来的故事。**实验室原型** · `/lab/museum-of-almost`
-
-### 02 / 词语游乐场 · Word Playground
-
-三个随机词，60 秒，一个小故事。界面支持中英文，**两刊当前都使用英文词汇和英文匹配规则**。**实验室原型** · `/lab/word-playground`
-
-### 03 / 七宗罪 × 七美德 · Seven Deadly Sins × Seven Virtues
-
-56 道题，约 10–12 分钟。报告呈现 **14 个独立维度、28 个行为子维度和 7 组二维配对**。罪性与美德不互相抵消，同一组的两侧可以同时高分或低分。中英文共用评分，在同一浏览器中切换语言可以继续作答或查看同一份结果。
-
-结果可复制为摘要，也可导出 **1080 × 1350 PNG** 分享卡；二者均不包含逐题答案。这是一件用于娱乐和自我反思的互动作品，**不是心理诊断或经过验证的量表**。**已发布** · `/play/seven-sins-seven-virtues`
+导航切刊会保留对应页面、查询参数和页内锚点。直接打开双语 URL 时，以 URL 指定的语言为准；只有从 `/edition` 进入，才会按上一次手动选择打开对应封面。
 
 <details>
-<summary>查看评分与本地存档说明</summary>
+<summary>查看中文刊封面 / Chinese edition covers</summary>
 
-- 两刊使用同一份[题目 ID 和子维度定义](./src/experiments/seven-sins/question-bank.ts)。每个子维度的两题按题目方向计分，归一化为 0–100 并取整；同一维度的两个子维度等权平均，再取整。
-- 配对图保留两个原始分数，不以分差分类。单轴以低于 40 为低、65 及以上为高；任一轴落在中间区间时，报告呈现中间状态。
-- 作答进度、出题顺序和最近结果保存在当前浏览器。V1 答卷不迁移、不重新计分；如果有已完成的 V1 结果，仍可单独查看旧摘要。
-- [评分与本地存档测试](./tests/seven-sins.test.mjs)覆盖子维度计分、独立性、配对坐标、宏观类型划分和版本隔离。
+![中文刊桌面封面：「让想法，跑出边界。」与一朵长着眼睛的花](./docs/images/home-zh-desktop.webp)
+
+<img src="./docs/images/home-zh-mobile.webp" width="230" alt="中文刊手机封面，标题、插画与按钮纵向排列">
 
 </details>
-
-### 04 / 记忆翻牌 · Memory Match
-
-每次翻两张，找出相同图案。简单 8 张、普通 12 张、困难 20 张；记录本局用时、步数和配对进度。**实验室原型** · `/lab/memory-match` · `/en/lab/memory-match`
-
-### 05 / 不存在的档案馆 · The Archive
-
-调查《最后一卷录音带》：走访白塔广播站、访谈四位当事人，把证据连接起来，再提交结案报告。进度保存在当前浏览器，可手动导入和导出。**实验室原型** · `/lab/the-archive` · `/en/lab/the-archive`
 
 ## 本地运行
 
@@ -93,9 +83,7 @@ npm run dev
 | 命令 | 用途 |
 | --- | --- |
 | `npm run typecheck` | 检查 TypeScript |
-| `npm run test:seven-sins` | 运行评分与存档测试 |
-| `npm run test:memory-match` | 运行翻牌、配对、计时与重置测试 |
-| `npm run test:the-archive` | 运行案件解锁、证据关联、评分与存档测试 |
+| `node --test tests/*.test.mjs` | 运行所有作品的规则与数据测试 |
 | `npm run build` | 生成生产构建 |
 | `npm run start` | 预览已生成的生产构建 |
 
@@ -110,6 +98,8 @@ npm run dev
 4. 从实验室检查两刊预览；准备好后将状态改为 `published`。已发布作品需要登记交互组件才能进入游乐场。中文版首页的精选作品仍由编辑挑选。
 
 </details>
+
+各作品的独立测试命令见[质量保证](./docs/governance/engineering/QUALITY_ASSURANCE.md)。
 
 ## 图形与字体
 
