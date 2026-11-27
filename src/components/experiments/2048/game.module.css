@@ -1,0 +1,198 @@
+.game {
+  --grid-ink: color-mix(in srgb, var(--v3-ink) 43%, var(--v3-paper));
+  --slip: color-mix(in srgb, var(--v3-lavender) 24%, var(--v3-paper));
+  inline-size: min(100%, 34rem);
+  margin-inline: auto;
+  display: grid;
+  gap: clamp(20px, 4vw, 52px);
+  align-items: start;
+}
+
+.play {
+  min-inline-size: 0;
+  container-type: inline-size;
+  display: grid;
+  gap: clamp(12px, 2.5vw, 20px);
+}
+
+.heading { border-block-start: var(--v3-rule); padding-block-start: 10px; }
+.heading h2 {
+  margin-block: 6px 5px;
+  font: 800 clamp(1.8rem, 8cqi, 3.15rem)/1.04 var(--v3-display);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.deck { font-size: clamp(.9375rem, 3.4cqi, 1.15rem); line-height: 1.4; }
+.deck:lang(en) { font-family: var(--v3-accent); font-style: italic; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-block: var(--v3-rule);
+  background: color-mix(in srgb, white 15%, var(--v3-paper));
+}
+.stats > div {
+  display: grid;
+  align-content: start;
+  gap: 2px;
+  min-inline-size: 0;
+  padding: 7px clamp(8px, 3cqi, 16px);
+}
+.stats > div + div { border-inline-start: 1px dashed var(--grid-ink); }
+.stats dd {
+  position: relative;
+  overflow-wrap: anywhere;
+  margin: 0;
+  font: 700 clamp(1.3rem, 5.7cqi, 2.15rem)/1.15 var(--v3-mono);
+  font-variant-numeric: tabular-nums;
+}
+.scoreGain {
+  display: inline-block;
+  margin-inline-start: .55em;
+  font-size: .55em;
+  color: var(--coral-deep);
+  animation: score-mark 560ms var(--margin-ease, ease-out) both;
+}
+
+.board {
+  --cell-gap: clamp(6px, 2cqi, 11px);
+  --board-padding: clamp(8px, 2.4cqi, 14px);
+  --cell-border: 1px;
+  --warm-pigment: color-mix(in srgb, var(--v3-tomato) 54%, var(--v3-lime));
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  gap: var(--cell-gap);
+  aspect-ratio: 1;
+  padding: var(--board-padding);
+  border: var(--v3-frame);
+  background: var(--v3-paper);
+  box-shadow: var(--v3-offset);
+  touch-action: none;
+  user-select: none;
+}
+.board:focus-visible { outline: 2px solid var(--v3-cobalt); outline-offset: 5px; box-shadow: var(--v3-offset); }
+.row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cell-gap); }
+.cell {
+  display: grid;
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  border: var(--cell-border) solid var(--grid-ink);
+  background: color-mix(in srgb, var(--v3-ink) 5%, var(--v3-paper));
+}
+.travelLayer {
+  position: absolute;
+  inset: var(--board-padding);
+  display: grid;
+  grid-template: repeat(4, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr));
+  gap: var(--cell-gap);
+  pointer-events: none;
+}
+.traveler {
+  display: grid;
+  padding: var(--cell-border);
+  animation: tile-travel var(--margin-ease, ease-out) both;
+}
+.tile {
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  min-block-size: 0;
+  background: var(--tile-face, color-mix(in srgb, white 25%, var(--v3-paper)));
+  color: var(--tile-text, var(--v3-ink));
+  box-shadow: 1px 1px 0 var(--v3-ink);
+  font-family: var(--v3-mono);
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tile[data-tone="4"] { --tile-face: color-mix(in srgb, var(--v3-ink) 10%, var(--v3-paper)); }
+.tile[data-tone="8"] { --tile-face: color-mix(in srgb, var(--warm-pigment) 19%, var(--v3-paper)); }
+.tile[data-tone="16"] { --tile-face: color-mix(in srgb, var(--warm-pigment) 34%, var(--v3-paper)); }
+.tile[data-tone="32"] { --tile-face: color-mix(in srgb, var(--v3-tomato) 30%, var(--v3-paper)); }
+.tile[data-tone="64"] { --tile-face: color-mix(in srgb, var(--v3-tomato) 48%, var(--v3-paper)); }
+.tile[data-tone="128"] { --tile-face: color-mix(in srgb, var(--coral-deep) 48%, var(--v3-paper)); }
+.tile[data-tone="256"] {
+  --tile-face: color-mix(in srgb, var(--coral-deep) 83%, var(--v3-ink));
+  --tile-text: var(--v3-paper);
+}
+.tile[data-tone="512"] {
+  --tile-face: color-mix(in srgb, var(--coral-deep) 53%, var(--v3-ink));
+  --tile-text: var(--v3-paper);
+}
+.tile[data-tone="1024"] {
+  --tile-face: color-mix(in srgb, var(--v3-lavender) 22%, var(--v3-ink));
+  --tile-text: var(--v3-paper);
+}
+.tile[data-tone="2048"] {
+  --tile-face: color-mix(in srgb, var(--v3-cobalt) 82%, var(--v3-ink));
+  --tile-text: var(--v3-paper);
+  outline: 1px solid currentColor;
+  outline-offset: -4px;
+}
+.tile[data-motion="spawn"] { animation: tile-deal 85ms ease-out both; }
+.board[data-merge] .tile[data-motion="spawn"] { animation-delay: 25ms; }
+.tile[data-motion="merge"] { animation: tile-merge 110ms var(--margin-ease, ease-out) both; }
+
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.controls .primaryControl { --button-face: var(--slip); }
+.controls button:disabled { color: color-mix(in srgb, var(--v3-ink) 72%, var(--v3-paper)); }
+.confirm, .feedback p {
+  padding: 10px 12px;
+  border: var(--v3-rule);
+  border-inline-start: 3px solid var(--v3-ink);
+  font-size: .9375rem;
+}
+.confirm { background: var(--slip); }
+.confirm p { margin-block-end: 10px; }
+.feedback:empty { position: absolute; }
+.feedback p + p { margin-block-start: 8px; }
+.feedback [data-note="win"] { border-inline-start-color: var(--v3-cobalt); background: var(--slip); }
+
+.guide {
+  min-inline-size: 0;
+  border-block-start: var(--v3-rule);
+  padding-block-start: 10px;
+  font-size: .9375rem;
+}
+.guide p { max-inline-size: 36ch; margin-block-start: 8px; }
+
+@media (min-width: 56rem) {
+  .game {
+    inline-size: min(100%, 62rem);
+    margin-inline-start: 0;
+    grid-template-columns: minmax(0, 34rem) minmax(0, 1fr);
+  }
+  .guide { border-inline-start: var(--v3-rule); padding-inline-start: clamp(16px, 2.5vw, 28px); }
+}
+
+@keyframes tile-deal { from { opacity: 0; scale: .78; } to { opacity: 1; scale: 1; } }
+@keyframes tile-travel {
+  to {
+    translate: calc(var(--travel-x) * (100% + var(--cell-gap)))
+      calc(var(--travel-y) * (100% + var(--cell-gap)));
+  }
+}
+@keyframes tile-merge {
+  from, to { scale: 1; }
+  40% { scale: 1.07; }
+}
+@keyframes score-mark {
+  0% { opacity: 1; scale: .9; }
+  22% { scale: 1.12; }
+  65% { opacity: 1; }
+  100% { opacity: 0; translate: 0 -4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traveler, .tile[data-motion], .scoreGain { animation: none; }
+  .controls button { transition: none; }
+  .controls button:active:not(:disabled) { translate: none; }
+}
+
+@media (forced-colors: active) {
+  .board:focus-visible { outline-color: Highlight; }
+  .tile { outline: 1px solid CanvasText; outline-offset: -2px; }
+}

@@ -1,0 +1,198 @@
+.theatre {
+  --screen-ink: var(--v3-ink);
+  --screen-paper: color-mix(in srgb, var(--v3-paper), white 48%);
+  --stage-paper: color-mix(in srgb, var(--v3-paper) 88%, var(--v3-ink));
+  --solid-a: var(--v3-lavender);
+  --solid-b: var(--v3-tomato);
+  border: var(--v3-frame);
+  box-shadow: var(--v3-offset);
+  background: var(--v3-paper);
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 10px 28px;
+  padding: clamp(14px, 2.5vw, 30px);
+  border-bottom: var(--v3-rule);
+}
+
+.plate { display: flex; align-items: center; gap: 5px; }
+.plate svg { color: var(--v3-cobalt); width: 16px; height: 16px; }
+.heading h2 {
+  margin: 3px 0 0;
+  font: 800 clamp(1.6rem, 3vw, 3rem)/1.05 var(--v3-display);
+  letter-spacing: -.035em;
+}
+.heading > p { max-width: 37ch; font-size: .94rem; }
+
+.visuals { display: grid; grid-template-columns: 2fr 1fr; }
+.readings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); min-width: 0; }
+.screen, .stage { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; }
+.screen + .screen, .stage { border-left: var(--v3-rule); }
+.figcaption, .screenStatus, .stageCaption {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px clamp(8px, 1.1vw, 16px);
+  font-size: .83rem;
+}
+.figcaption { border-bottom: var(--v3-rule); font-weight: 700; }
+.figureNumber {
+  background: var(--v3-ink);
+  color: var(--v3-paper);
+  min-width: 1.7em;
+  text-align: center;
+}
+
+.projection { display: block; width: 100%; height: 100%; min-height: 0; background: var(--screen-paper); }
+.paper { fill: var(--screen-paper); }
+.registration { fill: none; stroke: var(--control-border); stroke-width: .45; }
+.shadow { fill: var(--screen-ink); }
+.outline {
+  fill: none;
+  stroke: var(--v3-cobalt);
+  stroke-width: 1.3;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 .75px var(--screen-paper));
+}
+.screenStatus, .stageCaption { border-top: var(--v3-rule); }
+.screen[data-ready="true"] .screenStatus { background: var(--v3-lime); }
+.screenStatus svg { flex: none; }
+
+.stageDrawing { display: block; width: 100%; height: 100%; background: var(--stage-paper); user-select: none; }
+.stageCaption { display: block; font-size: .78rem; }
+.dragHelp { display: none; }
+.lamp { fill: var(--v3-lime); stroke: var(--v3-ink); }
+.lampRay { fill: none; stroke: var(--control-border); stroke-dasharray: 2 4; }
+.deck { fill: var(--screen-paper); stroke: var(--screen-ink); }
+.deckEdge { fill: var(--v3-ink); stroke: var(--screen-ink); }
+.lane { fill: none; stroke: var(--control-border); stroke-dasharray: 2 3; }
+.dragSolid polygon { fill: var(--piece); stroke: var(--screen-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.dragSolid:is([data-selected="true"], :hover) polygon { stroke-width: 2.25; }
+.dragSolid polygon:is([data-face="1"], [data-face="3"]) { fill: color-mix(in srgb, var(--piece), var(--v3-ink) 27%); }
+.dragSolid polygon:is([data-face="4"], [data-face="5"]) { fill: color-mix(in srgb, var(--piece), var(--screen-paper) 34%); }
+.dragSolid text {
+  fill: var(--screen-ink);
+  font: 700 13px var(--v3-mono);
+  paint-order: stroke;
+  stroke: var(--screen-paper);
+  stroke-width: 2.5px;
+}
+
+[data-piece="a"]:is(.dragSolid, .pieceMark) { --piece: var(--solid-a); }
+[data-piece="b"]:is(.dragSolid, .pieceMark) { --piece: var(--solid-b); }
+
+.console {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px clamp(16px, 2.5vw, 32px);
+  padding: clamp(12px, 2.1vw, 24px);
+  border-top: var(--v3-rule);
+}
+.console fieldset { min-width: 0; }
+.console legend { margin-bottom: 6px; }
+.objectList, .actions { display: flex; flex-wrap: wrap; gap: 7px; }
+.objectList .object { padding: 5px 9px; }
+.object[aria-pressed="true"]:not(:disabled) { --button-face: var(--v3-lime); }
+.pieceMark {
+  display: grid;
+  place-items: center;
+  width: 1.45em;
+  aspect-ratio: 1;
+  background: var(--piece);
+  color: var(--v3-ink);
+  border: var(--v3-rule);
+  font: 700 .82rem var(--v3-mono);
+}
+.axes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.axis {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  min-width: 0;
+  font-size: .8rem;
+}
+.axisLabel { font-weight: 700; }
+.stepper { display: flex; align-items: stretch; justify-content: space-between; gap: 2px; }
+.stepper button {
+  flex: none;
+  padding: 0;
+  min-width: 44px;
+  box-shadow: none;
+}
+.value { flex: 1; display: grid; place-items: center; font: 600 .82rem var(--v3-mono); }
+.actions .actionSecondary, .actions .check { padding-inline: 10px; }
+.actions .check { white-space: nowrap; }
+.feedback {
+  font: 700 .93rem/1.4 var(--v3-body);
+  border-top: var(--v3-rule);
+  padding: 9px clamp(12px, 2.1vw, 24px);
+}
+.feedback:empty { position: absolute; clip-path: inset(50%); padding: 0; border: 0; }
+.feedback[data-complete="true"] { background: var(--v3-lime); }
+.endnote {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 16px;
+  border-top: var(--v3-rule);
+  padding: 10px clamp(12px, 2.1vw, 24px);
+}
+.endnote p { max-width: 62ch; text-transform: none; letter-spacing: 0; }
+.key, .key span { display: flex; align-items: center; gap: 6px; }
+.key { flex-wrap: wrap; gap: 6px 14px; }
+.key i { width: 12px; height: 10px; }
+.keySolid { background: var(--screen-ink); }
+.keyOutline { border: 1px dashed var(--v3-cobalt); }
+
+@media (pointer: fine) {
+  .dragHelp { display: inline; }
+  .dragSolid { cursor: grab; }
+  .dragSolid:active { cursor: grabbing; }
+}
+
+@media (max-width: 1100px) {
+  .console { grid-template-columns: auto minmax(0, 1fr); }
+  .actions { grid-column: 1 / -1; justify-content: end; }
+}
+
+@media (max-width: 700px) {
+  .visuals { grid-template-columns: minmax(0, 1fr); }
+  .stage { border-left: 0; border-top: var(--v3-rule); }
+  .stageDrawing { height: clamp(114px, 28vw, 170px); }
+  .stageCaption { min-height: 0; }
+  .console { grid-template-columns: minmax(0, 1fr); }
+  .actions { justify-content: start; }
+}
+
+@media (max-width: 470px) {
+  .axes { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .axis { grid-template-columns: minmax(0, 1fr) minmax(132px, 55%); align-items: center; }
+}
+
+@media (max-width: 700px) and (min-height: 560px) {
+  .visuals { display: contents; }
+  .readings {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--v3-paper);
+  }
+  .console button { scroll-margin-block-start: 260px; }
+}
+
+@media (forced-colors: active) {
+  .projection, .stageDrawing { forced-color-adjust: none; }
+  .theatre { --screen-paper: Canvas; --screen-ink: CanvasText; --stage-paper: Canvas; --solid-a: Canvas; --solid-b: Canvas; }
+  .lamp, .registration, .lane, .lampRay { fill: none; stroke: CanvasText; }
+  .outline { stroke: LinkText; filter: drop-shadow(0 0 1px Canvas); }
+  .dragSolid polygon { forced-color-adjust: none; }
+  .object[aria-pressed="true"] { border-style: double; }
+}

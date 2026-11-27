@@ -1,0 +1,111 @@
+.viewport { overflow-x: auto; }
+
+.board {
+  position: relative;
+  display: grid;
+  background: color-mix(in srgb, var(--v3-paper), white 48%);
+}
+
+.viewport .board[tabindex]:focus-visible {
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.dividers {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: var(--control-border);
+  stroke-opacity: .58;
+  stroke-width: 1px;
+  stroke-dasharray: 2 3;
+  pointer-events: none;
+}
+
+.cell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.dot {
+  inline-size: max(2px, 4.23cqi);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--v3-ink);
+  opacity: .34;
+}
+
+.object, .word, .word svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.object { fill: var(--v3-ink); }
+.object[data-noun="MOTE"] { fill: var(--v3-tomato); }
+.object[data-noun="STAR"] { fill: var(--v3-lime); }
+.object:is([data-noun="MOTE"], [data-noun="STAR"]) {
+  stroke: var(--v3-ink);
+  stroke-width: 1.05;
+  stroke-linejoin: round;
+}
+.object[data-marked="true"] {
+  stroke: var(--v3-cobalt);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.word {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  color: var(--v3-ink);
+  font: 700 clamp(.625rem, 16.03cqi, .9375rem)/1 var(--v3-body);
+  letter-spacing: .028em;
+  white-space: nowrap;
+}
+.word > span { position: relative; }
+.cell[data-shared="true"] .word > span { inset-block-start: 23.077%; }
+.board[lang="zh-CN"] .word { font-size: clamp(.75rem, 22cqi, 1rem); }
+.paperEdge { fill: var(--dust); }
+.paperFace {
+  fill: var(--v3-paper);
+  stroke: var(--v3-ink);
+  stroke-opacity: .58;
+  stroke-width: .85;
+  stroke-linejoin: round;
+}
+.word[data-marked="true"] .paperFace {
+  stroke: var(--v3-cobalt);
+  stroke-opacity: 1;
+  stroke-width: 2.5;
+}
+
+@container (max-width: 3.25rem) {
+  .word[data-long] > span { letter-spacing: -.02em; scale: .74 1; }
+}
+
+@media (max-width: 420px) {
+  .viewport { margin-inline: -6px; }
+}
+
+@media (forced-colors: active) {
+  .board { forced-color-adjust: none; background: Canvas; }
+  .viewport .board[tabindex]:focus-visible { outline-color: Highlight; }
+  .dividers { stroke: CanvasText; }
+  .dot { background: CanvasText; }
+  .object { fill: CanvasText; }
+  .object[data-noun="MOTE"], .object[data-noun="STAR"] { fill: LinkText; stroke: CanvasText; }
+  .object[data-marked="true"] { stroke: Highlight; }
+  .word { color: CanvasText; }
+  .paperEdge { fill: CanvasText; }
+  .paperFace { fill: Canvas; stroke: CanvasText; stroke-opacity: 1; }
+  .word[data-marked="true"] .paperFace { stroke: Highlight; }
+}

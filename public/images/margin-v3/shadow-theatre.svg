@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 496" fill="none">
+  <title>Shadow Theatre</title>
+  <defs>
+    <pattern id="paper-dots" width="8" height="8" patternTransform="rotate(-20)" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#f2ebdd"/>
+    </pattern>
+    <pattern id="ink-dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" fill="#24231f"/>
+    </pattern>
+  </defs>
+
+  <path fill="#3449d8" d="M0 0h720v496H0z"/>
+  <path fill="url(#paper-dots)" opacity=".65" d="M0 0h254C172 56 108 92 0 94zm720 373v123H479c78-64 150-104 241-123Z"/>
+  <path d="M45 71V45h26m578 26V45h26M45 425v26h26m578 0h26v-26" stroke="#f2ebdd" stroke-width="1.5"/>
+
+  <path fill="#24231f" d="m86 322 274 143 278-143v13L363 477 86 335z"/>
+  <g stroke="#24231f" stroke-width="3" stroke-linejoin="round">
+    <path fill="#bba6e8" d="m86 134 274 78v177L86 322z"/>
+    <path fill="#f2ebdd" d="m360 212 278-78v188l-278 67z"/>
+    <path fill="#8a75c6" d="m86 322 274 67 278-67-278 143z"/>
+  </g>
+  <path fill="url(#ink-dots)" opacity=".28" d="m86 134 148 42L86 260zm552 96v92l-137 33zM106 329l193 69-42 13z"/>
+  <path fill="#d9f15b" opacity=".42" d="m337 110-153 209 176 64 189-64-166-209Z"/>
+  <path d="m337 110-153 209m199-209 166 209" stroke="#f2ebdd" stroke-width="1.5" stroke-dasharray="5 7"/>
+
+  <path fill="#24231f" d="m150 204 113 29 35 74-10 37-126-31zM443 346l79-146 62 109z"/>
+  <path d="m139 212 123 30 28 69-14 24-120-30z" stroke="#f2ebdd" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="m446 334 68-142 62 110z" stroke="#3449d8" stroke-width="2" stroke-dasharray="6 6"/>
+
+  <path fill="#24231f" opacity=".55" d="m273 392 38-31 159 25-74 47z"/>
+  <g stroke="#24231f" stroke-width="3" stroke-linejoin="round">
+    <path fill="#f15ba5" d="m289 298 47-20 53 15-47 21z"/>
+    <path fill="#f2ebdd" d="m289 298 53 16v90l-53-15z"/>
+    <path fill="#bba6e8" d="m342 314 47-21v90l-47 21z"/>
+    <path fill="#f05a3e" d="m374 395 48-77 42 49z"/>
+    <path fill="#f15ba5" d="m422 318 21-9 43 49-22 9z"/>
+    <path fill="#ac3f37" d="m374 395 90-28 22-9-91 30z"/>
+  </g>
+
+  <path d="M360 29v39" stroke="#24231f" stroke-width="3"/>
+  <path fill="#24231f" d="M334 70h59l23 40-5 7H312v-6z"/>
+  <path fill="#f2ebdd" stroke="#24231f" stroke-width="3" d="M332 66h56l21 42h-98z"/>
+  <ellipse cx="360" cy="108" rx="49" ry="9" fill="#d9f15b" stroke="#24231f" stroke-width="3"/>
+  <path d="M285 100l12 4m-7-27 11 9m130 14-11 4m6-27-10 9" stroke="#f2ebdd" stroke-width="2" stroke-linecap="round"/>
+</svg>

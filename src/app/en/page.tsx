@@ -8,7 +8,7 @@ import { SurpriseButton } from "@/components/surprise-button";
 import { SiteHeader } from "@/components/site-header";
 import styles from "@/components/home/home.module.css";
 import { ideas } from "@/data/ideas";
-import { getExperimentHref, getLabExperiments, getPublishedExperiments } from "@/lib/experiments";
+import { getExperimentHref, getPublishedExperiments } from "@/lib/experiments";
 import { issue } from "@/lib/site-navigation";
 import { editionMetadata, localizedPath } from "@/lib/locale";
 
@@ -29,8 +29,6 @@ const space = localFont({
 export const metadata = editionMetadata("en", "/", "MARGIN — The Colorful Side of Ideas",
   "A playful corner for strange experiments, little games and unfinished ideas.", true);
 
-const issueSelection = ["museum-of-almost", "word-playground"];
-
 function StudioNotes() {
   return (
     <section className={styles.notebook} id="notes" aria-labelledby="notes-title">
@@ -50,8 +48,8 @@ function StudioNotes() {
         <div className={styles.notesGrid}>
           <article className={styles.studio}>
             <p className={`${styles.mono} ${styles.studioMeta}`}><span>Studio note / 01</span><span aria-hidden="true">+</span></p>
-            <h3>A room for four unfinished moments.</h3>
-            <p>A clock, a letter, a bottle, and a stone. In the Museum, each ordinary object holds a story about something that almost happened.</p>
+            <h3>A little room for work in progress.</h3>
+            <p>The Lab is where we try out new work. Drop in, play for a while, and see what an idea might become.</p>
             <Link className={styles.lineLink} href="/lab">From the Lab <PrintArrow /></Link>
           </article>
           <section className={styles.desk} aria-labelledby="desk-title">
@@ -75,12 +73,7 @@ function StudioNotes() {
 
 export default function HomePage() {
   const published = getPublishedExperiments("en");
-  const collection = [...published, ...getLabExperiments("en")];
-  const museum = collection.find(({ slug }) => slug === "museum-of-almost");
-  const selected = [
-    ...issueSelection.flatMap((slug) => collection.filter((experiment) => experiment.slug === slug)),
-    ...published.filter(experiment => experiment.featured && !issueSelection.includes(experiment.slug))
-  ];
+  const selected = published.filter(experiment => experiment.featured);
   const hasPublished = published.length > 0;
   const hasSelection = selected.length > 0;
 
@@ -126,11 +119,6 @@ export default function HomePage() {
             </div>
             <div className={styles.deckCopy}>
               <p>An independent digital creative space for small games, strange experiments, and ideas that need a little room to play.</p>
-              {museum && (
-                <Link className={styles.lineLink} href={getExperimentHref(museum)} prefetch={false}>
-                  {museum.status === "published" ? "Explore the Museum" : "Preview the Museum"} <PrintArrow />
-                </Link>
-              )}
             </div>
           </div>
         </section>

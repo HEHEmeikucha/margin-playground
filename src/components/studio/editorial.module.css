@@ -28,16 +28,13 @@
   font: 800 clamp(1.1rem, 8.6cqi, 3.8rem)/.92 var(--v3-display); letter-spacing: -.035em;
 }
 .museumPlate { --plate: var(--v3-tomato); }
-.museumPlate .plateTitle { align-self: start; transform: rotate(-4deg); transform-origin: left center; max-width: 60%; font-size: clamp(1.05rem, 7.4cqi, 3.5rem); }
-.wordsPlate { --plate: var(--v3-lavender); }
-.wordsPlate img { object-position: center 64%; }
-.wordsPlate .plateTitle { max-width: 50%; transform: rotate(-5deg); color: var(--v3-ink); }
-.typePlate { grid-template-rows: 1fr auto; }
+.typePlate { align-items: center; }
 .typePlate svg { position: absolute; right: 5%; top: 28%; width: 34%; height: auto; z-index: -1; opacity: .8; }
 .toneBlue { --plate: var(--v3-lavender); }
 .toneCoral { --plate: var(--v3-tomato); }
 .toneInk { --plate: var(--v3-ink); color: var(--v3-paper); }
 .toneLavender { --plate: var(--v3-lavender); }
+.tonePaper { --plate: var(--v3-paper); }
 .toneSage { --plate: var(--v3-pink); }
 .toneInk, .board, .noteInk, .manifesto > p, .manifesto h2 > span:last-child {
   --margin-selection-background: var(--v3-paper);

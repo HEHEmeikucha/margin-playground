@@ -4,7 +4,7 @@ import Link from "@/components/print-link";
 import { SiteHeader } from "@/components/site-header";
 import { SiteLinks } from "@/components/site-links";
 import { editionMetadata } from "@/lib/locale";
-import { getExperimentHref, getLabExperiments, getPublishedExperiments } from "@/lib/experiments";
+import { getExperimentHref, getPublishedExperiments } from "@/lib/experiments";
 import { issue } from "@/lib/site-navigation";
 import "./cover.css";
 
@@ -17,15 +17,13 @@ const fraunces = localFont({ src: "../fonts/fraunces-italic.woff2", variable: "-
 export const metadata = editionMetadata("zh-CN", "/", "MARGIN 中文刊 — 让想法，跑出边界。",
   "一个容纳奇怪实验、有趣游戏和未完成想法的小小角落。探索 MARGIN 的互动作品和灵感便签。", true);
 
-const posters = {
-  "museum-of-almost": { tone: "museum", src: "museum.svg", width: 692, height: 424, mark: "OBJECT STUDY / 01" },
-  "word-playground": { tone: "word", src: "words.svg", width: 529, height: 364, mark: "WRITING PROOF / 01:00" },
-  "seven-sins-seven-virtues": { tone: "quiz", src: "seven-sins.svg", width: 720, height: 560, mark: "TEST LAB / 002" }
-} as const;
+const posters = new Map([
+  ["seven-sins-seven-virtues", { tone: "quiz", src: "seven-sins.svg", width: 720, height: 560,
+    description: "56 道题，观察欲望倾向和美德资源怎样同时出现。" }]
+]);
 
 export default function ChineseHome() {
-  const works = [...getLabExperiments(), ...getPublishedExperiments()];
-  const museum = works.find(work => work.slug === "museum-of-almost");
+  const works = getPublishedExperiments();
   return (
     <div className={`cn-home ${sans.variable} ${serif.variable} ${bricolage.variable} ${space.variable} ${fraunces.variable}`}>
       <SiteHeader compact />
@@ -54,7 +52,6 @@ export default function ChineseHome() {
             <div className="opening-copy">
               <p className="meta" lang="en">01 / EDITOR&apos;S NOTE</p>
               <p>这里存放还没想完的点子，也留些空白给偶然。你可以逛逛、玩一会儿，再决定要不要继续往下翻。</p>
-              {museum && <Link className="line-link" href={getExperimentHref(museum)} prefetch={false}>预览差一点博物馆 <span aria-hidden="true">↗</span></Link>}
             </div>
           </div>
         </section>
@@ -68,22 +65,18 @@ export default function ChineseHome() {
           <div className="section-title"><h2 id="experiments-title">最近，<span>我们做了些什么。</span></h2><Link className="line-link" href="/lab">查看作品档案 <span aria-hidden="true">↗</span></Link></div>
           <div className="works-grid">
             {works.flatMap(work => {
-              if (!(work.slug in posters)) return [];
-              const art = posters[work.slug as keyof typeof posters];
+              const art = posters.get(work.slug);
+              if (!art) return [];
               const title = `poster-${work.slug}`;
-              const draft = work.status === "in-progress";
               return [(
                 <article className={`work ${art.tone}`} key={work.slug}>
                   <Link className="work-link" href={getExperimentHref(work)} aria-labelledby={title} aria-describedby={`${title}-desc`} prefetch={false}>
-                    <div className="work-meta"><span className="meta" lang="en">EXP.{work.number} / {issue.year}</span><span className={`status${draft ? "" : " published"}`}>{draft ? "原型" : "已发布"}</span></div>
+                    <div className="work-meta"><span className="meta">{work.categoryLabel}</span><span className="status published">已发布</span></div>
                     <div className={`art art-${art.tone}`} aria-hidden="true">
                       <Image src={`/images/margin-v3/${art.src}`} alt="" width={art.width} height={art.height} />
-                      <p className="meta" lang="en">{art.mark}</p>
-                      {art.tone === "museum" && <span className="museum-lettering">那些差一点<span>发生的事。</span></span>}
-                      {art.tone === "word" && <><span className="word-lettering">词语<span>游乐场。</span></span><em lang="en">Begin anywhere.</em></>}
                     </div>
                     <div className="work-copy">
-                      <div><p className="category">{work.categoryLabel}</p><h3 id={title}>{work.title}</h3><p id={`${title}-desc`}>{art.tone === "quiz" ? "56 道题，观察欲望倾向和美德资源怎样同时出现。" : work.description}</p></div>
+                      <div><h3 id={title}>{work.title}</h3><p id={`${title}-desc`}>{art.description}</p></div>
                       <span className="arrow-tile" aria-hidden="true">↗</span>
                     </div>
                   </Link>
@@ -99,8 +92,8 @@ export default function ChineseHome() {
             <div className="section-title"><h2 id="notes-title">写在页边的<br /><span>那些想法。</span></h2><p className="scribble" aria-hidden="true" lang="en">leave a mark.<svg viewBox="0 0 85 37"><path d="M81 4C66 24 40 30 9 20m12-8L9 20l11 10" /></svg></p></div>
             <div className="note-grid">
               <article className="studio-note">
-                <p className="meta" lang="en">STUDIO NOTE / 01</p><h3>给四件差一点发生的事，留一间屋子。</h3>
-                <p>一只钟、一封信、一只瓶子、一块石头。在博物馆里，每个普通物件都收着一个没有发生的故事。</p>
+                <p className="meta" lang="en">STUDIO NOTE / 01</p><h3>给还在成形的点子留个位置。</h3>
+                <p>实验室收录还在打磨的作品。你可以先玩一会儿，看看一个点子会长成什么样。</p>
                 <Link className="line-link" href="/lab">来自实验室 <span aria-hidden="true">↗</span></Link>
               </article>
               <article className="idea-note">

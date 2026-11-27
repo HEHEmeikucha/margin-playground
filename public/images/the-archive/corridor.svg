@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250">
+  <path fill="#24231f" d="M0 0h640v250H0z"/>
+  <path fill="#bba6e8" d="M22 24h596v192H22z"/>
+  <g stroke="#24231f" stroke-width="3">
+    <path fill="#f2ebdd" d="m22 214 300-76 296 76zm0-190 300 76L618 24z"/>
+    <path fill="#3449d8" d="m495 61 89-22v156l-89-22z"/>
+    <path fill="#f2ebdd" d="M513 105h51v29h-51z"/>
+    <path fill="none" d="M270 137h133v51H279l-12-62h-28"/>
+    <path fill="#bba6e8" d="m262 130 108-8 39 28-13 18-118-5z"/>
+    <circle cx="298" cy="198" r="9" fill="#24231f"/><circle cx="379" cy="198" r="9" fill="#24231f"/>
+  </g>
+  <text x="526" y="125" fill="#24231f" font-family="monospace" font-size="13">R-4</text>
+  <text x="26" y="239" fill="#f2ebdd" font-family="monospace" font-size="16">CAM C2</text>
+  <text x="545" y="239" fill="#f2ebdd" font-family="monospace" font-size="16">17:58</text>
+</svg>

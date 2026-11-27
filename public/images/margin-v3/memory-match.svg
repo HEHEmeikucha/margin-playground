@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" fill="none">
+  <defs>
+    <pattern id="halftone" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1.05" fill="#24231f"/>
+    </pattern>
+    <pattern id="back-print" width="17" height="17" patternUnits="userSpaceOnUse">
+      <path d="M8.5 3v11M3 8.5h11" stroke="#f2ebdd" stroke-width="1"/>
+    </pattern>
+    <path id="card" d="M0 0h174v240H0z"/>
+    <path id="spark" d="M0-46C5-15 15-5 46 0 15 5 5 15 0 46-5 15-15 5-46 0-15-5-5-15 0-46Z"/>
+    <path id="index" d="m0-9 2.5 6.5L9 0 2.5 2.5 0 9l-2.5-6.5L-9 0l6.5-2.5Z"/>
+  </defs>
+
+  <path fill="#bba6e8" d="M0 0h720v520H0z"/>
+  <path fill="url(#halftone)" opacity=".42" d="M0 0h294v520H0z"/>
+  <path fill="#3449d8" d="M0 346 720 239v281H0z"/>
+  <path stroke="#24231f" stroke-width="2" d="m0 346 720-107"/>
+  <path stroke="#f2ebdd" stroke-width="1" opacity=".65" d="m0 358 720-107"/>
+  <circle cx="367" cy="247" r="183" fill="#f2ebdd" stroke="#24231f" stroke-width="2"/>
+  <circle cx="367" cy="247" r="169" stroke="#24231f" stroke-width="1.5" stroke-dasharray="3 6"/>
+
+  <g stroke="#24231f" stroke-width="1.5">
+    <path d="M51 72V45h27m564 0h27v27"/>
+    <path d="M117 113c64-55 153-73 231-58m-15-13 15 13-18 8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g stroke="#f2ebdd" stroke-width="1.5">
+    <path d="M51 447v28h27m564 0h27v-28"/>
+    <path d="M100 457h89m-89 6h36m475-30h29m-29 6h12"/>
+  </g>
+
+  <g transform="translate(87 183) rotate(-17 87 120)">
+    <use href="#card" transform="translate(8 9)" fill="#24231f"/>
+    <use href="#card" fill="#3449d8" stroke="#24231f" stroke-width="4"/>
+    <path fill="url(#back-print)" stroke="#f2ebdd" stroke-width="1.5" d="M11 11h152v218H11z"/>
+    <path d="M87 49 145 120l-58 71-58-71Z" fill="#3449d8" stroke="#f2ebdd" stroke-width="2"/>
+    <use href="#spark" transform="translate(87 120) scale(.63)" fill="#f2ebdd"/>
+  </g>
+
+  <g transform="translate(264 101) rotate(-5 87 120)">
+    <use href="#card" transform="translate(9 9)" fill="#24231f"/>
+    <use href="#card" fill="#f15ba5" stroke="#24231f" stroke-width="4"/>
+    <path d="M10 10h154v220H10z" stroke="#24231f" stroke-width="1.5"/>
+    <circle cx="87" cy="120" r="56" fill="url(#halftone)"/>
+    <use href="#spark" transform="translate(87 120)" fill="#f2ebdd" stroke="#24231f" stroke-width="3"/>
+    <use href="#index" transform="translate(28 29)" fill="#24231f"/>
+    <use href="#index" transform="translate(146 211)" fill="#24231f"/>
+  </g>
+
+  <g transform="translate(447 157) rotate(15 87 120)">
+    <use href="#card" transform="translate(9 9)" fill="#24231f"/>
+    <use href="#card" fill="#d9f15b" stroke="#24231f" stroke-width="4"/>
+    <path d="M10 10h154v220H10z" stroke="#24231f" stroke-width="1.5"/>
+    <circle cx="87" cy="120" r="56" fill="url(#halftone)"/>
+    <use href="#spark" transform="translate(87 120)" fill="#f2ebdd" stroke="#24231f" stroke-width="3"/>
+    <use href="#index" transform="translate(28 29)" fill="#24231f"/>
+    <use href="#index" transform="translate(146 211)" fill="#24231f"/>
+  </g>
+
+  <path d="M360 361c8 43 66 75 118 55m-14-5 14 5-9 11" stroke="#f2ebdd" stroke-width="2" stroke-dasharray="3 6" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#spark" transform="translate(567 93) scale(.47)" fill="#d9f15b" stroke="#24231f" stroke-width="4"/>
+  <use href="#spark" transform="translate(610 114) scale(.22)" fill="#f2ebdd" stroke="#24231f" stroke-width="7"/>
+  <use href="#index" transform="translate(80 289) scale(1.2)" fill="#24231f"/>
+</svg>

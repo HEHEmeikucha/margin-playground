@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 496" fill="none">
+  <title>Logic Grid</title>
+  <defs>
+    <pattern id="halftone" width="8" height="8" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.05" fill="#3449d8"/>
+    </pattern>
+    <path id="sheet" d="M0 0h302v304H150V150H0z"/>
+    <g id="grid" stroke="#24231f" stroke-width="1.5">
+      <rect width="120" height="120" fill="#faf6ec"/>
+      <path d="M40 0v120m40-120v120M0 40h120M0 80h120"/>
+    </g>
+    <g id="check">
+      <rect x="-19" y="-19" width="38" height="38" fill="#d9f15b"/>
+      <path d="m-10 0 7 7L11-8" stroke="#24231f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <path id="cross" d="m-8-8 16 16m0-16L-8 8" stroke="#24231f" stroke-width="3" stroke-linecap="round"/>
+    <circle id="unknown" r="2.5" fill="#24231f"/>
+  </defs>
+
+  <path fill="#f2ebdd" d="M0 0h720v496H0z"/>
+  <path fill="#bba6e8" d="M392 0h328v496H280z"/>
+  <path fill="url(#halftone)" opacity=".52" d="M515 0h205v496H352z"/>
+  <path d="M392 0 280 496m124-496L292 496" stroke="#3449d8" stroke-width="1.5" opacity=".7"/>
+  <path d="M42 65V42h23m590 0h23v23M42 431v23h23m590 0h23v-23" stroke="#24231f" stroke-width="1.5"/>
+
+  <g transform="translate(106 350)">
+    <rect x="4" y="4" width="132" height="44" fill="#24231f"/>
+    <path d="M0 0h132v44H0z" fill="#faf6ec"/>
+    <path d="M88 0h44v44H88z" fill="#d9f15b"/>
+    <path d="M0 0h132v44H0zM44 0v44M88 0v44" stroke="#24231f" stroke-width="2"/>
+    <use href="#unknown" x="22" y="22"/>
+    <use href="#cross" x="66" y="22"/>
+    <use href="#check" x="110" y="22"/>
+  </g>
+
+  <g transform="translate(199 72) scale(1.16) rotate(-6 151 152)">
+    <use href="#sheet" x="10" y="11" fill="#24231f"/>
+    <use href="#sheet" fill="#f2ebdd" stroke="#24231f" stroke-width="3"/>
+    <path d="M150 0v150h152M150 150H0" stroke="#24231f" stroke-width="1.5" stroke-dasharray="3 6"/>
+    <use href="#grid" x="15" y="15"/>
+    <use href="#grid" x="166" y="15"/>
+    <use href="#grid" x="166" y="165"/>
+    <use href="#cross" x="35" y="35"/>
+    <use href="#cross" x="115" y="75"/>
+    <use href="#check" x="75" y="115"/>
+    <use href="#unknown" x="75" y="35"/>
+    <use href="#unknown" x="35" y="75"/>
+    <use href="#unknown" x="226" y="35"/>
+    <use href="#check" x="186" y="75"/>
+    <use href="#cross" x="266" y="115"/>
+    <use href="#unknown" x="226" y="115"/>
+    <use href="#cross" x="186" y="225"/>
+    <use href="#unknown" x="266" y="185"/>
+    <use href="#unknown" x="226" y="265"/>
+    <rect x="206.5" y="205.5" width="39" height="39" fill="#bba6e8"/>
+    <rect x="211" y="210" width="30" height="30" stroke="#24231f" stroke-width="2" stroke-dasharray="3 3"/>
+    <use href="#cross" x="226" y="225"/>
+    <path d="M41 150v40h94m-13-7 13 7-13 7" stroke="#3449d8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="41" cy="190" r="4" fill="#d9f15b" stroke="#3449d8" stroke-width="2"/>
+  </g>
+
+</svg>

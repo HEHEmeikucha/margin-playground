@@ -89,11 +89,9 @@
   .art-word em{position:absolute;right:13px;bottom:8px;font:italic 400 clamp(13px,2vw,23px)/1.2 var(--cover-fraunces),serif;transform:rotate(-5deg)}
   .art-quiz{aspect-ratio:1.7;background:var(--lavender)}
   .art-quiz img{height:100%;object-fit:cover;object-position:50% 52%}
-  .art-quiz>.meta{background:var(--paper);border:1px solid;padding:3px 5px;top:13px;left:13px}
   .work-copy{display:grid;grid-template-columns:1fr 42px;align-items:start;gap:8px;padding:13px 0 15px}
   .work-copy h3{font:700 clamp(22px,2.24vw,32px)/1.28 var(--sans);margin:2px 0 3px}
-  .work-copy .category{font-size:12px;font-weight:700;color:var(--cobalt)}
-  .work-copy p:not(.category){font-size:15px;line-height:1.65}
+  .work-copy p{font-size:15px;line-height:1.65}
   .arrow-tile{display:grid;place-items:center;aspect-ratio:1;border:1px solid;background:var(--pink);font-size:24px;line-height:1;margin-top:3px}
   .word .arrow-tile{background:var(--tomato)}
   .quiz .arrow-tile{background:var(--lime)}

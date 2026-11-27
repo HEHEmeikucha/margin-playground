@@ -7,7 +7,13 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:seven-sins": "node --test tests/seven-sins.test.mjs"
+    "test:2048": "node --test tests/2048.test.mjs",
+    "test:seven-sins": "node --test tests/seven-sins.test.mjs",
+    "test:memory-match": "node --test tests/memory-match.test.mjs",
+    "test:the-archive": "node --test tests/the-archive.test.mjs",
+    "test:logic-grid": "node --test tests/logic-grid.test.mjs",
+    "test:shadow-theatre": "node --test tests/shadow-theatre.test.mjs",
+    "test:rule-breaker": "node --test tests/rule-breaker.test.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "9.4.2",

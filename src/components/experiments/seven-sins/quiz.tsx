@@ -6,7 +6,7 @@ import { testConfig } from "@/experiments/seven-sins/config";
 import { buildResult, questions, questionsById, type Answer } from "@/experiments/seven-sins/model";
 import { makeQuizEdition } from "@/experiments/seven-sins/presentation";
 import { clearSavedQuiz, emptyQuiz, newDraft, readLegacyQuiz, readSavedQuiz, saveQuiz, type Draft, type LegacyQuiz, type SavedQuiz } from "@/experiments/seven-sins/storage";
-import { PrintNotice, Register } from "../../studio/studio-ui";
+import { PrintNotice } from "../../studio/studio-ui";
 import studio from "../../studio/studio.module.css";
 import styles from "./seven-sins.module.css";
 import { LegacyQuizReport, QuizReport } from "./report";
@@ -148,7 +148,6 @@ export function SevenSinsQuiz() {
       {stage === "cover" && (
         <div className={styles.cover}>
           <div className={styles.coverCopy}>
-            <p className={`${styles.ticket} ${studio.meta}`}><Register /> MARGIN TEST LAB / 002</p>
             <h2 data-quiz-focus tabIndex={-1} className={studio.heading}>{text("十四维人格光谱", "A spectrum of fourteen traits")}</h2>
             <p className={studio.lede}>{text("欲望与调节不是一条轴的两端。回看最近三个月的日常选择，看看十四种倾向如何同时出现。",
               "Desire and self-regulation aren't opposite ends of a scale. Look back at your choices over the past three months and see how fourteen tendencies can coexist.")}</p>
@@ -164,10 +163,9 @@ export function SevenSinsQuiz() {
               {(draft || last || legacy || legacyError || notice) && <button className={studio.link} type="button" onClick={() => setClearing(true)}>{text("清除测试记录", "Clear test records")}</button>}
             </div>
           </div>
-          <figure className={styles.coverArt}>
+          <div className={styles.coverArt} aria-hidden="true">
             <Image src={coverSrc} alt="" width={720} height={560} />
-            <figcaption className={studio.meta}>PLATE 02 / {text("两面，同一副天平", "Two sides, one scale")}</figcaption>
-          </figure>
+          </div>
         </div>
       )}
       {stage === "instructions" && (

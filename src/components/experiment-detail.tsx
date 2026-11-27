@@ -22,7 +22,7 @@ export function ExperimentDetail({ experiment, locale }: { experiment: Experimen
         </Link>
         <header data-print-heading lang={experiment.language}>
           <p className={`${styles.meta} ${styles.detailMeta}`}>
-            <span>EXP.{experiment.number} / {experiment.categoryLabel}</span>
+            <span>{experiment.categoryLabel}</span>
             <span className={styles.status}>{getExperimentStatusLabel(experiment.status, locale)}</span>
           </p>
           <h1 className={styles.detailTitle}>{experiment.title}<span>.</span></h1>

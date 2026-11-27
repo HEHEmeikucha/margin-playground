@@ -7,6 +7,7 @@
   </defs>
   <path fill="#f05a3e" d="M0 0h692v424H0z"/>
   <path fill="url(#dot)" opacity=".84" d="M337 424c-24-68 16-140 56-159s84 31 126 19c64-18 117-121 173-94v234Z"/>
+  <g transform="translate(-158)">
   <path fill="#24231f" d="M367 424V207c0-87 59-153 143-153s151 66 151 153v217Z"/>
   <path fill="#f2ebdd" d="M386 425V207c0-80 49-136 125-136s130 57 130 136v218Z"/>
   <g clip-path="url(#arch)">
@@ -25,4 +26,5 @@
   <path d="M330 120c-31-5-43 9-29 25 12 13 46 7 43-13-4-24-64-30-62 11 3 42 59 37 95 10m-16-1 17 0-6 16" fill="none" stroke="#24231f" stroke-width="2.8" stroke-linecap="round"/>
   <path d="m627 43 3 14 15 4-15 4-3 15-4-15-14-4 14-4Z" fill="#24231f"/>
   <path d="M0 0h692v424H0z" filter="url(#grain)" clip-path="url(#arch)" opacity=".15" style="mix-blend-mode:multiply"/>
+  </g>
 </svg>

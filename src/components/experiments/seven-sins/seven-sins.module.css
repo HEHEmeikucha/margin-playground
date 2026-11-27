@@ -5,7 +5,7 @@
 .coverCopy { justify-items: start; }
 .coverArt { border: var(--v3-frame); box-shadow: var(--v3-offset); }
 .coverArt img { width: 100%; height: auto; }
-.coverArt figcaption, .ticket { border-top: var(--v3-rule); padding: var(--margin-inline-inset); }
+.ticket { border-top: var(--v3-rule); padding: var(--margin-inline-inset); }
 .actions, .ticket, .factLine, .scoreLine { display: flex; flex-wrap: wrap; align-items: center; gap: 9px 13px; }
 .ticket, .scoreLine { justify-content: space-between; }
 .reading, .question { max-width: 62ch; }

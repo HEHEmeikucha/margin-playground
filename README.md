@@ -68,6 +68,14 @@ MARGIN 是一本可以进去玩的数字创意刊物。首页是封面，实验�
 
 </details>
 
+### 04 / 记忆翻牌 · Memory Match
+
+每次翻两张，找出相同图案。简单 8 张、普通 12 张、困难 20 张；记录本局用时、步数和配对进度。**实验室原型** · `/lab/memory-match` · `/en/lab/memory-match`
+
+### 05 / 不存在的档案馆 · The Archive
+
+调查《最后一卷录音带》：走访白塔广播站、访谈四位当事人，把证据连接起来，再提交结案报告。进度保存在当前浏览器，可手动导入和导出。**实验室原型** · `/lab/the-archive` · `/en/lab/the-archive`
+
 ## 本地运行
 
 **技术栈**：Next.js App Router · React · TypeScript\
@@ -86,6 +94,8 @@ npm run dev
 | --- | --- |
 | `npm run typecheck` | 检查 TypeScript |
 | `npm run test:seven-sins` | 运行评分与存档测试 |
+| `npm run test:memory-match` | 运行翻牌、配对、计时与重置测试 |
+| `npm run test:the-archive` | 运行案件解锁、证据关联、评分与存档测试 |
 | `npm run build` | 生成生产构建 |
 | `npm run start` | 预览已生成的生产构建 |
 

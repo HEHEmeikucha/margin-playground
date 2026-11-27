@@ -8,7 +8,7 @@ MARGIN 是一个个人互动实验室。核心对象是 **Experiment**：每个�
 
 - 产品形态：小游戏、视觉实验和 AI 小工具混合发布；首批是 Word Playground、Cursor Universe 和 Story Machine。Reaction Lab 等已有条目保留为后续候选。
 - 内容发布：Idea Desk 公开展示创意，代码和 Git 是内容来源。不做 Studio、管理员登录或私有草稿系统；未经发布的工作可以留在本地分支。
-- 展示规则：纯创意只在 `/ideas`；`in-progress` 在 `/lab` 和 `/lab/[slug]`，可在首页标为 Lab 原型；`published` 且已注册的作品进入 `/play`、`/play/[slug]`、首页发布入口和随机探索。两个详情路由共用 Registry 和详情模板。未知 slug、不匹配的状态或未注册的已发布作品不能打开正式详情。零发布时 Playground 显示空态，随机探索不可用。
+- 展示规则：纯创意只在 `/ideas`；`in-progress` 在 `/lab` 和 `/lab/[slug]`，不在首页或游乐场展示；`published` 且已注册的作品进入 `/play`、`/play/[slug]` 和随机探索，可入选首页。两个详情路由共用 Registry 和详情模板。未知 slug、不匹配的状态或未注册的已发布作品不能打开正式详情。零发布时 Playground 显示空态，随机探索不可用。
 - 产品体验：Editorial 视觉，导航和首页优先帮助访客找到作品；不同实验有自己的视觉识别。移动端、键盘操作和减少动效从各阶段验收开始纳入。
 - 工程形态：Next.js App Router + TypeScript 单体。实验元数据、受版本控制的 React 组件和 Registry 分离。新增实验不改首页、导航或通用路由；只加载注册且经审核的本地代码。
 - 后端边界：AI 只能从服务端调用，凭证不进入客户端。Word Playground 首发只展示本轮结果；个人历史成绩后续可用 LocalStorage。数据库仅在反馈、跨设备收藏等持久化需求成立后引入。早期不安装 Supabase。
@@ -37,3 +37,7 @@ MARGIN 是一个个人互动实验室。核心对象是 **Experiment**：每个�
 3. 验收后记录证据、已知限制和提交引用。每阶段保留一个可运行、可展示、可回退的 Git 节点。
 4. 新作品按「Idea Desk 构思 → 模块与元数据 → Registry → Lab 原型 → 验收 → 发布」推进。只有确有重复需求时才提取实验模板。
 5. 上线后维护发布记录、依赖更新、错误和使用反馈；涉及付费、凭证、外部账号、访客数据或生产部署的操作另行确认。
+
+## 作品后续
+
+- [Logic Grid](docs/governance/features/LOGIC_GRID.md)：单关 3×3 Lab 原型已实现；先通过真人盲测，再考虑存档、提示和正式题库。

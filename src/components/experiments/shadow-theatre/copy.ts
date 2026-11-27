@@ -1,0 +1,60 @@
+export const copy = {
+  "zh-CN": {
+    plate: "试验 01",
+    title: "两面幕，一盏灯",
+    goal: "移动或旋转物件，让两面幕上的实影同时对准虚线。",
+    screens: { front: "正幕", side: "侧幕" },
+    screenStatus: { ready: "已对齐", close: "接近", off: "未对齐", clipped: "超出幕面" },
+    stage: "舞台",
+    stageCaption: "轴测示意 · 两条独立的移动轨道",
+    drag: "也可直接拖动物件。",
+    setup: "物件",
+    pieces: ["方柱", "三棱柱"],
+    controls: "调节",
+    axis: { x: "横移", z: "进深", turn: "旋转" },
+    minus: { x: "向左移", z: "向灯位移", turn: "逆时针转" },
+    plus: { x: "向右移", z: "远离灯位", turn: "顺时针转" },
+    solidKey: "当前影形",
+    targetKey: "目标轮廓",
+    undo: "撤销",
+    reset: "重置",
+    check: "验幕",
+    results: {
+      complete: "双幕对齐。你的影子构图完成了。",
+      front: "侧幕已对齐。再调整正幕。",
+      side: "正幕已对齐。再调整侧幕。",
+      both: "两面幕都还没对齐，试着比较影形和虚线。",
+      bounds: "影子必须完整落在幕面内，物件也不能超出轨道。"
+    },
+    endnote: "同一个物件会改变两面幕的影子。试着只动一步，看看另一面幕发生了什么。"
+  },
+  en: {
+    plate: "STUDY 01",
+    title: "Two screens, one light",
+    goal: "Move or turn the objects until their shadows fit both dashed outlines at once.",
+    screens: { front: "Front screen", side: "Side screen" },
+    screenStatus: { ready: "Aligned", close: "Close", off: "Not aligned", clipped: "Outside frame" },
+    stage: "Stage",
+    stageCaption: "Axonometric view · two separate tracks",
+    drag: "You can also drag the objects.",
+    setup: "Objects",
+    pieces: ["Block", "Prism"],
+    controls: "Adjust",
+    axis: { x: "Lateral", z: "Depth", turn: "Rotation" },
+    minus: { x: "Move left", z: "Move toward the light", turn: "Turn counterclockwise" },
+    plus: { x: "Move right", z: "Move away from the light", turn: "Turn clockwise" },
+    solidKey: "Current shadow",
+    targetKey: "Target outline",
+    undo: "Undo",
+    reset: "Reset",
+    check: "Check both",
+    results: {
+      complete: "Both screens align. Your shadow composition is complete.",
+      front: "The side screen is aligned. Adjust the front screen.",
+      side: "The front screen is aligned. Adjust the side screen.",
+      both: "Neither screen is aligned yet. Compare each shadow with its dashed outline.",
+      bounds: "Keep the shadows within the screens and the objects within their tracks."
+    },
+    endnote: "One object changes both shadows. Try a single step and notice what changes on the other screen."
+  }
+} as const;

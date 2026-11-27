@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250">
+  <path fill="#24231f" d="M0 0h640v250H0z"/>
+  <path fill="#f2ebdd" d="M30 30h580v186H30z"/>
+  <path fill="#bba6e8" d="M40 40h560v137H40z"/>
+  <g stroke="#24231f" stroke-width="3">
+    <path fill="#3449d8" d="M85 77h98v98H85z"/>
+    <path fill="#f2ebdd" d="M227 64h185v111H227z"/>
+    <path fill="none" d="M236 73h167v93H236z"/>
+    <path fill="#d9f15b" d="M251 113h131v30H251z"/>
+    <path fill="#3449d8" d="M463 83h92v92h-92z"/>
+    <path d="M40 176h560"/>
+  </g>
+  <g fill="#24231f" font-family="monospace" font-size="18">
+    <text x="273" y="134">WT-24 / M</text><text x="295" y="200">A-03</text>
+  </g>
+  <text x="520" y="237" fill="#f2ebdd" font-family="monospace" font-size="16">17:20 / 12</text>
+</svg>
